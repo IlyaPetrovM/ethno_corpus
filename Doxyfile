@@ -1,0 +1,17 @@
+PROJECT_NAME           = "ethno_corpus"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = main.py build.py ethno_corpus
+EXCLUDE_PATTERNS       = */tests/*
+FILE_PATTERNS          = *.py
+RECURSIVE              = YES
+OPTIMIZE_OUTPUT_JAVA   = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+ALIASES                = "io=@par input | output^^"
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+SOURCE_BROWSER         = NO
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES

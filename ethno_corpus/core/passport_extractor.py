@@ -5,11 +5,12 @@ logger = get_logger(__name__)
 
 
 class PassportExtractor:
-    """Извлекает паспорт интервью из документа"""
+    """@brief Извлечение паспорта интервью"""
 
     @staticmethod
     def extract(content: str) -> str:
-        """Извлекает паспорт (первый абзац/информацию об интервью)"""
+        """@brief Первый абзац как паспорт
+        @io content:str | str (<=1000 симв., '' если пусто)"""
         if not content:
             return ""
 

@@ -13,7 +13,7 @@ logger = get_logger(__name__)
 
 
 class IndexBuilder:
-    """Строит и управляет индексом Whoosh для полнотекстового поиска"""
+    """@brief Индекс Whoosh для полнотекстового поиска"""
 
     SCHEMA = Schema(
         doc_id=ID(stored=True, unique=True),
@@ -25,11 +25,14 @@ class IndexBuilder:
     )
 
     def __init__(self, index_dir: Path = INDEX_DIR):
+        """@brief Создаёт папку индекса
+        @io index_dir:Path | —"""
         self.index_dir = Path(index_dir)
         self.index_dir.mkdir(exist_ok=True)
 
     def build_index(self, documents: List[Document]) -> int:
-        """Строит индекс из списка документов. Перезаписывает существующий."""
+        """@brief Пересоздаёт индекс
+        @io documents:List[Document] | int (число проиндексированных)"""
         logger.info(f"Building index from {len(documents)} documents...")
 
         # Удаляем старый индекс если существует
@@ -65,7 +68,8 @@ class IndexBuilder:
         return indexed_count
 
     def search(self, query_text: str, limit: int = 100) -> List[dict]:
-        """Ищет в индексе, возвращает результаты"""
+        """@brief Поиск по полю content
+        @io query_text:str, limit:int=100 | List[dict{doc_id,file_name,location,year,passport,score}] ([] при ошибке)"""
         if not exists_in(str(self.index_dir)):
             logger.warning("Index does not exist")
             return []
@@ -96,11 +100,13 @@ class IndexBuilder:
             return []
 
     def index_exists(self) -> bool:
-        """Проверяет, существует ли индекс"""
+        """@brief Проверка наличия индекса
+        @io — | bool"""
         return exists_in(str(self.index_dir))
 
     def clear_index(self):
-        """Очищает индекс"""
+        """@brief Удаляет индекс
+        @io — | —"""
         if self.index_dir.exists():
             shutil.rmtree(self.index_dir)
             self.index_dir.mkdir()

@@ -5,9 +5,11 @@ from .config import INPUT_DIR, SUPPORTED_FORMATS
 
 
 class FileScanner:
+    """@brief Сканер папки документов"""
     @staticmethod
     def scan_documents(input_dir: Path = None) -> List[Dict[str, any]]:
-        """Сканирует папку и возвращает список документов с метаданными"""
+        """@brief Рекурсивный обход; год/место из имени папки 1-го уровня
+        @io input_dir:Path?=INPUT_DIR | List[dict{file_path,file_name,location,year,rel_path}] (по году, месту)"""
         if input_dir is None:
             input_dir = INPUT_DIR
 

@@ -5,6 +5,7 @@ from typing import Optional
 
 @dataclass
 class Document:
+    """@brief Документ корпуса"""
     id: Optional[int] = None
     file_path: str = ""
     file_name: str = ""
@@ -18,6 +19,7 @@ class Document:
 
 @dataclass
 class SearchResult:
+    """@brief Результат поиска"""
     document_id: int
     file_name: str
     location: Optional[str]

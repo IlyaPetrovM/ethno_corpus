@@ -10,11 +10,12 @@ logger = get_logger(__name__)
 
 
 class DocumentAnalyzer:
-    """Анализирует и парсит документы разных форматов"""
+    """@brief Парсер документов .docx/.doc/.txt"""
 
     @staticmethod
     def analyze_file(file_path: str, location: Optional[str] = None, year: Optional[int] = None) -> Optional[Document]:
-        """Анализирует файл и возвращает Document с содержимым"""
+        """@brief Файл в Document
+        @io file_path:str, location:str?, year:int? | Document? (None: нет файла/формат/пусто)"""
         path = Path(file_path)
 
         if not path.exists():
@@ -63,7 +64,8 @@ class DocumentAnalyzer:
 
     @staticmethod
     def _parse_docx(file_path: str) -> str:
-        """Парсит .docx файл"""
+        """@brief Текст из .docx
+        @io file_path:str | str ('' при ошибке)"""
         try:
             doc = DocxDocument(file_path)
             paragraphs = [p.text for p in doc.paragraphs if p.text.strip()]
@@ -74,7 +76,8 @@ class DocumentAnalyzer:
 
     @staticmethod
     def _parse_doc(file_path: str) -> str:
-        """Парсит .doc файл через конвертацию в .docx"""
+        """@brief Текст из .doc через конвертацию, иначе fallback
+        @io file_path:str | str"""
         try:
             from doc2docx import convert
             import tempfile
@@ -104,7 +107,8 @@ class DocumentAnalyzer:
 
     @staticmethod
     def _parse_doc_fallback(file_path: str) -> str:
-        """Fallback для .doc файлов - попытка декодирования с поддержкой кириллицы"""
+        """@brief Текст из .doc подбором кодировки (кириллица)
+        @io file_path:str | str"""
         try:
             with open(file_path, 'rb') as f:
                 content = f.read()
@@ -143,7 +147,8 @@ class DocumentAnalyzer:
 
     @staticmethod
     def _parse_txt(file_path: str) -> str:
-        """Парсит .txt файл"""
+        """@brief Текст из .txt
+        @io file_path:str | str ('' при ошибке)"""
         try:
             with open(file_path, 'r', encoding='utf-8', errors='replace') as f:
                 return f.read()
@@ -153,7 +158,8 @@ class DocumentAnalyzer:
 
     @staticmethod
     def _extract_passport(content: str) -> str:
-        """Извлекает паспорт интервью (первый абзац)"""
+        """@brief Первый абзац как паспорт
+        @io content:str | str (<=500 симв., иначе 'Паспорт не найден')"""
         lines = content.split('\n')
         passport_lines = []
 

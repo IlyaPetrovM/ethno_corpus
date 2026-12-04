@@ -14,4 +14,6 @@ logging.basicConfig(
 )
 
 def get_logger(name):
+    """@brief Логгер (файл + консоль)
+    @io name:str | logging.Logger"""
     return logging.getLogger(name)

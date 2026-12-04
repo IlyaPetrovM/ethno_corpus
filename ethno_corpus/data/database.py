@@ -10,12 +10,16 @@ logger = get_logger(__name__)
 
 
 class DatabaseManager:
+    """@brief SQLite-хранилище документов"""
     def __init__(self, db_path: Path = DB_PATH):
+        """@brief Открывает БД, создаёт схему
+        @io db_path:Path | —"""
         self.db_path = db_path
         self.init_db()
 
     def init_db(self):
-        """Инициализирует схему БД"""
+        """@brief Создаёт таблицы
+        @io — | —"""
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
@@ -45,7 +49,8 @@ class DatabaseManager:
         logger.info(f"Database initialized at {self.db_path}")
 
     def add_document(self, doc: Document) -> int:
-        """Добавляет или обновляет документ в БД"""
+        """@brief Добавляет/обновляет документ
+        @io doc:Document | int (id)"""
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
@@ -70,7 +75,8 @@ class DatabaseManager:
         return doc_id
 
     def get_document(self, doc_id: int) -> Optional[Document]:
-        """Получает документ по ID"""
+        """@brief Документ по id
+        @io doc_id:int | Document? (None если нет)"""
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
@@ -94,7 +100,8 @@ class DatabaseManager:
         )
 
     def get_all_documents(self) -> List[Document]:
-        """Получает все документы"""
+        """@brief Все документы
+        @io — | List[Document]"""
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
@@ -118,7 +125,8 @@ class DatabaseManager:
         ]
 
     def clear_all(self):
-        """Очищает все документы"""
+        """@brief Удаляет все документы
+        @io — | —"""
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
         cursor.execute("DELETE FROM documents")

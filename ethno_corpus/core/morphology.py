@@ -7,26 +7,29 @@ logger = get_logger(__name__)
 
 
 class Morphology:
-    """Морфологический анализ: поиск по префиксам и похожим словам"""
+    """@brief Поиск по префиксам и похожести слов"""
 
     MIN_SIMILARITY = 0.8  # Порог похожести (80%)
 
     @staticmethod
     def find_prefix_matches(word: str, text: str) -> List[str]:
-        """Находит слова в тексте, начинающиеся с префикса word"""
+        """@brief Слова текста с префиксом word
+        @io word:str, text:str | List[str] (уникальные)"""
         pattern = r'\b' + re.escape(word.lower()) + r'\w*'
         matches = re.findall(pattern, text.lower())
         return list(set(matches))  # Уникальные слова
 
     @staticmethod
     def similarity(word1: str, word2: str) -> float:
-        """Вычисляет похожесть двух слов (0.0 - 1.0)"""
+        """@brief Похожесть слов
+        @io word1:str, word2:str | float 0..1"""
         matcher = SequenceMatcher(None, word1.lower(), word2.lower())
         return matcher.ratio()
 
     @staticmethod
     def find_similar_words(word: str, text: str, min_similarity: float = 0.8) -> List[str]:
-        """Находит слова в тексте, похожие на заданное слово"""
+        """@brief Слова текста, похожие на word
+        @io word:str, text:str, min_similarity:float=0.8 | List[str]"""
         words = re.findall(r'\b\w+\b', text.lower())
         similar = []
 
@@ -38,7 +41,8 @@ class Morphology:
 
     @staticmethod
     def find_in_context(query_words: List[str], text: str, context_words: int = 20) -> List[dict]:
-        """Находит query_words в тексте с контекстом"""
+        """@brief Вхождения (точно/префикс) с контекстом ±N слов
+        @io query_words:List[str], text:str, context_words:int=20 | List[dict{position,word,context,start_in_context,context_start,context_end}]"""
         words = text.split()
         results = []
         found_positions = set()
@@ -73,14 +77,16 @@ class Morphology:
 
     @staticmethod
     def normalize_query(query: str) -> List[str]:
-        """Нормализует поисковый запрос в список слов"""
+        """@brief Запрос в слова нижнего регистра (длина>1)
+        @io query:str | List[str]"""
         # Удаляем пунктуацию и разбиваем на слова
         words = re.findall(r'\b\w+\b', query)
         return [w.lower() for w in words if len(w) > 1]  # Слова длиной > 1 символа
 
     @staticmethod
     def highlight_word(context: str, word: str) -> str:
-        """Подсвечивает слово в контексте HTML красным цветом"""
+        """@brief Красная HTML-подсветка слова
+        @io context:str, word:str | str (HTML)"""
         pattern = r'\b' + re.escape(word) + r'\b'
         return re.sub(pattern, f'<span style="color: red;"><b>\\g<0></b></span>', context, flags=re.IGNORECASE)
 
