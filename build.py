@@ -20,8 +20,7 @@ if sys.platform == 'win32':
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 def main():
-    """@brief Сборка exe через PyInstaller
-    @io — | exit code (0=ок)"""
+    """@brief Сборка exe через PyInstaller @io — | exit code (0=ок)"""
     print("=" * 60)
     print("Сборка поисковика этнографического корпуса")
     print("=" * 60)

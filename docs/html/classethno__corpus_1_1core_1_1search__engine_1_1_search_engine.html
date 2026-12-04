@@ -111,12 +111,18 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classethno__co
   <div class="headertitle"><div class="title">ethno_corpus.core.search_engine.SearchEngine Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Поиск: индекс + БД + контексты  
+ <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a08a9c0e7c4d60dd34bedcebd1def7450" id="r_a08a9c0e7c4d60dd34bedcebd1def7450"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a08a9c0e7c4d60dd34bedcebd1def7450">__init__</a> (self, index_dir=INDEX_DIR, db_path=DB_PATH)</td></tr>
+<tr class="memdesc:a08a9c0e7c4d60dd34bedcebd1def7450"><td class="mdescLeft">&#160;</td><td class="mdescRight">Открывает индекс и БД  <br /></td></tr>
 <tr class="memitem:a35a0d5f388164e88cf3bbdd3794e3326" id="r_a35a0d5f388164e88cf3bbdd3794e3326"><td class="memItemLeft">List[dict]&#160;</td><td class="memItemRight"><a class="el" href="#a35a0d5f388164e88cf3bbdd3794e3326">search</a> (self, str query, int limit=100, int context_words=20)</td></tr>
+<tr class="memdesc:a35a0d5f388164e88cf3bbdd3794e3326"><td class="mdescLeft">&#160;</td><td class="mdescRight">Поиск с контекстом и подсветкой  <br /></td></tr>
 <tr class="memitem:a25587de7513ac28cd27103575c74bf98" id="r_a25587de7513ac28cd27103575c74bf98"><td class="memItemLeft">List[str]&#160;</td><td class="memItemRight"><a class="el" href="#a25587de7513ac28cd27103575c74bf98">get_search_suggestions</a> (self, str query, int limit=10)</td></tr>
+<tr class="memdesc:a25587de7513ac28cd27103575c74bf98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Подсказки (сейчас слова запроса).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -125,7 +131,8 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a151948ea2e113539b78dc54219a9e5ca" id="r_a151948ea2e113539b78dc54219a9e5ca"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a151948ea2e113539b78dc54219a9e5ca">morphology</a> = <a class="el" href="classethno__corpus_1_1core_1_1morphology_1_1_morphology.html">Morphology</a>()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><pre class="fragment">@brief Поиск: индекс + БД + контексты</pre> </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<div class="textblock"><p>Поиск: индекс + БД + контексты </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a08a9c0e7c4d60dd34bedcebd1def7450" name="a08a9c0e7c4d60dd34bedcebd1def7450"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a08a9c0e7c4d60dd34bedcebd1def7450">&#9670;&#160;</a></span>__init__()</h2>
 
@@ -149,8 +156,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Открывает индекс и БД
-@io index_dir, db_path | —</pre> 
+
+<p>Открывает индекс и БД </p>
+<dl class="section user"><dt>input | output</dt><dd>index_dir, db_path | — </dd></dl>
+
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
@@ -177,8 +186,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Подсказки (сейчас слова запроса)
-@io query:str, limit:int=10 | List[str]</pre> 
+
+<p>Подсказки (сейчас слова запроса). </p>
+<dl class="section user"><dt>input | output</dt><dd>query:str, limit:int=10 | List[str] </dd></dl>
+
 </div>
 </div>
 <a id="a35a0d5f388164e88cf3bbdd3794e3326" name="a35a0d5f388164e88cf3bbdd3794e3326"></a>
@@ -209,8 +220,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Поиск с контекстом и подсветкой
-@io query:str, limit:int=100, context_words:int=20 | List[dict{file_name,file_path,location,year,passport,context,snippet_start,snippet_end,word_position,score}]</pre> 
+
+<p>Поиск с контекстом и подсветкой </p>
+<dl class="section user"><dt>input | output</dt><dd>query:str, limit:int=100, context_words:int=20 | List[dict{file_name,file_path,location,year,passport,context,snippet_start,snippet_end,word_position,score}] </dd></dl>
+
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>

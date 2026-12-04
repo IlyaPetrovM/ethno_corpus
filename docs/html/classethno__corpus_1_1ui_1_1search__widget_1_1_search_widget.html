@@ -111,6 +111,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classethno__co
   <div class="headertitle"><div class="title">ethno_corpus.ui.search_widget.SearchWidget Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Поле запроса и список результатов  
+ <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for ethno_corpus.ui.search_widget.SearchWidget:</div>
 <div class="dyncontent">
@@ -121,10 +124,15 @@ Inheritance diagram for ethno_corpus.ui.search_widget.SearchWidget:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:adc45f765a2073fa1252646e4bdb7a938" id="r_adc45f765a2073fa1252646e4bdb7a938"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adc45f765a2073fa1252646e4bdb7a938">__init__</a> (self)</td></tr>
+<tr class="memdesc:adc45f765a2073fa1252646e4bdb7a938"><td class="mdescLeft">&#160;</td><td class="mdescRight">Строит виджет  <br /></td></tr>
 <tr class="memitem:a73d78452aa083ea37e5f4c8827b793ae" id="r_a73d78452aa083ea37e5f4c8827b793ae"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a73d78452aa083ea37e5f4c8827b793ae">on_search_clicked</a> (self)</td></tr>
+<tr class="memdesc:a73d78452aa083ea37e5f4c8827b793ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Читает запрос, шлёт сигнал поиска  <br /></td></tr>
 <tr class="memitem:a817d26b1af2c144427f8c964a0b31bf0" id="r_a817d26b1af2c144427f8c964a0b31bf0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a817d26b1af2c144427f8c964a0b31bf0">display_results</a> (self, list results)</td></tr>
+<tr class="memdesc:a817d26b1af2c144427f8c964a0b31bf0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Показ результатов с подсветкой  <br /></td></tr>
 <tr class="memitem:a10b015de7cd47ef5b22478621818ca6a" id="r_a10b015de7cd47ef5b22478621818ca6a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a10b015de7cd47ef5b22478621818ca6a">on_result_clicked</a> (self, QUrl url)</td></tr>
+<tr class="memdesc:a10b015de7cd47ef5b22478621818ca6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Клик по результату открывает документ в дереве  <br /></td></tr>
 <tr class="memitem:a7e741152e9a33d370cf8d67931749e34" id="r_a7e741152e9a33d370cf8d67931749e34"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7e741152e9a33d370cf8d67931749e34">navigate_tree_to_document</a> (self, file_path)</td></tr>
+<tr class="memdesc:a7e741152e9a33d370cf8d67931749e34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Раскрывает ветку документа в дереве  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -142,9 +150,11 @@ Public Attributes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pro-static-methods" class="groupheader"><a id="pro-static-methods" name="pro-static-methods"></a>
 Static Protected Member Functions</h2></td></tr>
 <tr class="memitem:ad4e36f6ce08ddd20c669dfc17a702287" id="r_ad4e36f6ce08ddd20c669dfc17a702287"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#ad4e36f6ce08ddd20c669dfc17a702287">_file_color</a> (str file_path, dict color_cache)</td></tr>
+<tr class="memdesc:ad4e36f6ce08ddd20c669dfc17a702287"><td class="mdescLeft">&#160;</td><td class="mdescRight">Стабильный цвет файла  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><pre class="fragment">@brief Поле запроса и список результатов</pre> </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<div class="textblock"><p>Поле запроса и список результатов </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="adc45f765a2073fa1252646e4bdb7a938" name="adc45f765a2073fa1252646e4bdb7a938"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adc45f765a2073fa1252646e4bdb7a938">&#9670;&#160;</a></span>__init__()</h2>
 
@@ -159,8 +169,10 @@ Static Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Строит виджет
-@io — | —</pre> 
+
+<p>Строит виджет </p>
+<dl class="section user"><dt>input | output</dt><dd>— | — </dd></dl>
+
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
@@ -190,8 +202,10 @@ Static Protected Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Стабильный цвет файла
-@io file_path:str, color_cache:dict | str (HEX)</pre> 
+
+<p>Стабильный цвет файла </p>
+<dl class="section user"><dt>input | output</dt><dd>file_path:str, color_cache:dict | str (HEX) </dd></dl>
+
 </div>
 </div>
 <a id="a817d26b1af2c144427f8c964a0b31bf0" name="a817d26b1af2c144427f8c964a0b31bf0"></a>
@@ -212,8 +226,10 @@ Static Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Показ результатов с подсветкой
-@io results:list | —</pre> 
+
+<p>Показ результатов с подсветкой </p>
+<dl class="section user"><dt>input | output</dt><dd>results:list | — </dd></dl>
+
 </div>
 </div>
 <a id="a7e741152e9a33d370cf8d67931749e34" name="a7e741152e9a33d370cf8d67931749e34"></a>
@@ -234,8 +250,10 @@ Static Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Раскрывает ветку документа в дереве
-@io file_path:str | —</pre> 
+
+<p>Раскрывает ветку документа в дереве </p>
+<dl class="section user"><dt>input | output</dt><dd>file_path:str | — </dd></dl>
+
 </div>
 </div>
 <a id="a10b015de7cd47ef5b22478621818ca6a" name="a10b015de7cd47ef5b22478621818ca6a"></a>
@@ -256,8 +274,10 @@ Static Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Клик по результату открывает документ в дереве
-@io url:QUrl | —</pre> 
+
+<p>Клик по результату открывает документ в дереве </p>
+<dl class="section user"><dt>input | output</dt><dd>url:QUrl | — </dd></dl>
+
 </div>
 </div>
 <a id="a73d78452aa083ea37e5f4c8827b793ae" name="a73d78452aa083ea37e5f4c8827b793ae"></a>
@@ -274,8 +294,10 @@ Static Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Читает запрос, шлёт сигнал поиска
-@io — | —</pre> 
+
+<p>Читает запрос, шлёт сигнал поиска </p>
+<dl class="section user"><dt>input | output</dt><dd>— | — </dd></dl>
+
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>

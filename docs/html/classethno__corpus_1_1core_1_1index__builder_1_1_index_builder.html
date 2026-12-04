@@ -111,14 +111,22 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classethno__co
   <div class="headertitle"><div class="title">ethno_corpus.core.index_builder.IndexBuilder Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Индекс Whoosh для полнотекстового поиска  
+ <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa9bdebfa5458051fd1d311130653a951" id="r_aa9bdebfa5458051fd1d311130653a951"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa9bdebfa5458051fd1d311130653a951">__init__</a> (self, Path index_dir=INDEX_DIR)</td></tr>
+<tr class="memdesc:aa9bdebfa5458051fd1d311130653a951"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт папку индекса  <br /></td></tr>
 <tr class="memitem:a45ed8f53aef1a89ac7e4b89dc2a00be2" id="r_a45ed8f53aef1a89ac7e4b89dc2a00be2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a45ed8f53aef1a89ac7e4b89dc2a00be2">build_index</a> (self, List[<a class="el" href="classethno__corpus_1_1data_1_1models_1_1_document.html">Document</a>] documents)</td></tr>
+<tr class="memdesc:a45ed8f53aef1a89ac7e4b89dc2a00be2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Пересоздаёт индекс  <br /></td></tr>
 <tr class="memitem:a6ca276d77bacfab1645ec830fa3c9724" id="r_a6ca276d77bacfab1645ec830fa3c9724"><td class="memItemLeft">List[dict]&#160;</td><td class="memItemRight"><a class="el" href="#a6ca276d77bacfab1645ec830fa3c9724">search</a> (self, str query_text, int limit=100)</td></tr>
+<tr class="memdesc:a6ca276d77bacfab1645ec830fa3c9724"><td class="mdescLeft">&#160;</td><td class="mdescRight">Поиск по полю content.  <br /></td></tr>
 <tr class="memitem:a6bef33567545ae789b8a3d0dc5004050" id="r_a6bef33567545ae789b8a3d0dc5004050"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6bef33567545ae789b8a3d0dc5004050">index_exists</a> (self)</td></tr>
+<tr class="memdesc:a6bef33567545ae789b8a3d0dc5004050"><td class="mdescLeft">&#160;</td><td class="mdescRight">Проверка наличия индекса  <br /></td></tr>
 <tr class="memitem:a208f7c0daa2fcb9b19fb0f6e87aeb9e9" id="r_a208f7c0daa2fcb9b19fb0f6e87aeb9e9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a208f7c0daa2fcb9b19fb0f6e87aeb9e9">clear_index</a> (self)</td></tr>
+<tr class="memdesc:a208f7c0daa2fcb9b19fb0f6e87aeb9e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Удаляет индекс  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -129,7 +137,8 @@ Static Public Attributes</h2></td></tr>
 <tr class="memitem:a95359f7fe20090720bd37c7889a9adc7" id="r_a95359f7fe20090720bd37c7889a9adc7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a95359f7fe20090720bd37c7889a9adc7">SCHEMA</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><pre class="fragment">@brief Индекс Whoosh для полнотекстового поиска</pre> </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<div class="textblock"><p>Индекс Whoosh для полнотекстового поиска </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aa9bdebfa5458051fd1d311130653a951" name="aa9bdebfa5458051fd1d311130653a951"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa9bdebfa5458051fd1d311130653a951">&#9670;&#160;</a></span>__init__()</h2>
 
@@ -148,8 +157,10 @@ Static Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Создаёт папку индекса
-@io index_dir:Path | —</pre> 
+
+<p>Создаёт папку индекса </p>
+<dl class="section user"><dt>input | output</dt><dd>index_dir:Path | — </dd></dl>
+
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
@@ -171,8 +182,10 @@ Static Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Пересоздаёт индекс
-@io documents:List[Document] | int (число проиндексированных)</pre> 
+
+<p>Пересоздаёт индекс </p>
+<dl class="section user"><dt>input | output</dt><dd>documents:List[<a class="el" href="classethno__corpus_1_1data_1_1models_1_1_document.html" title="Документ корпуса">Document</a>] | int (число проиндексированных) </dd></dl>
+
 </div>
 </div>
 <a id="a208f7c0daa2fcb9b19fb0f6e87aeb9e9" name="a208f7c0daa2fcb9b19fb0f6e87aeb9e9"></a>
@@ -189,8 +202,10 @@ Static Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Удаляет индекс
-@io — | —</pre> 
+
+<p>Удаляет индекс </p>
+<dl class="section user"><dt>input | output</dt><dd>— | — </dd></dl>
+
 </div>
 </div>
 <a id="a6bef33567545ae789b8a3d0dc5004050" name="a6bef33567545ae789b8a3d0dc5004050"></a>
@@ -207,8 +222,10 @@ Static Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Проверка наличия индекса
-@io — | bool</pre> 
+
+<p>Проверка наличия индекса </p>
+<dl class="section user"><dt>input | output</dt><dd>— | bool </dd></dl>
+
 </div>
 </div>
 <a id="a6ca276d77bacfab1645ec830fa3c9724" name="a6ca276d77bacfab1645ec830fa3c9724"></a>
@@ -234,8 +251,10 @@ Static Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Поиск по полю content
-@io query_text:str, limit:int=100 | List[dict{doc_id,file_name,location,year,passport,score}] ([] при ошибке)</pre> 
+
+<p>Поиск по полю content. </p>
+<dl class="section user"><dt>input | output</dt><dd>query_text:str, limit:int=100 | List[dict{doc_id,file_name,location,year,passport,score}] ([] при ошибке) </dd></dl>
+
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>

@@ -9,8 +9,7 @@ class PassportExtractor:
 
     @staticmethod
     def extract(content: str) -> str:
-        """@brief Первый абзац как паспорт
-        @io content:str | str (<=1000 симв., '' если пусто)"""
+        """@brief Первый абзац как паспорт @io content:str | str (<=1000 симв., '' если пусто)"""
         if not content:
             return ""
 

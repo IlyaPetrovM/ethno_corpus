@@ -111,6 +111,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classethno__co
   <div class="headertitle"><div class="title">ethno_corpus.ui.main_window.AnalysisWorker Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Фоновый анализ и индексация  
+ <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for ethno_corpus.ui.main_window.AnalysisWorker:</div>
 <div class="dyncontent">
@@ -121,7 +124,9 @@ Inheritance diagram for ethno_corpus.ui.main_window.AnalysisWorker:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aaa1fd9d9a76aa51616978c5706f7dac2" id="r_aaa1fd9d9a76aa51616978c5706f7dac2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aaa1fd9d9a76aa51616978c5706f7dac2">__init__</a> (self, documents, db, index_builder)</td></tr>
+<tr class="memdesc:aaa1fd9d9a76aa51616978c5706f7dac2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Задаёт список, БД, индекс  <br /></td></tr>
 <tr class="memitem:a437d783b1ef7f132bb467d409e898988" id="r_a437d783b1ef7f132bb467d409e898988"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a437d783b1ef7f132bb467d409e898988">run</a> (self)</td></tr>
+<tr class="memdesc:a437d783b1ef7f132bb467d409e898988"><td class="mdescLeft">&#160;</td><td class="mdescRight">Очистка БД, анализ, индексация  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -137,7 +142,8 @@ Static Public Attributes</h2></td></tr>
 <tr class="memitem:a5e617e7b83f6673d6e847808fa19d53d" id="r_a5e617e7b83f6673d6e847808fa19d53d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5e617e7b83f6673d6e847808fa19d53d">error</a> = pyqtSignal(str)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><pre class="fragment">@brief Фоновый анализ и индексация</pre> </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<div class="textblock"><p>Фоновый анализ и индексация </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aaa1fd9d9a76aa51616978c5706f7dac2" name="aaa1fd9d9a76aa51616978c5706f7dac2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaa1fd9d9a76aa51616978c5706f7dac2">&#9670;&#160;</a></span>__init__()</h2>
 
@@ -166,8 +172,10 @@ Static Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Задаёт список, БД, индекс
-@io documents:list[dict], db, index_builder | —</pre> 
+
+<p>Задаёт список, БД, индекс </p>
+<dl class="section user"><dt>input | output</dt><dd>documents:list[dict], db, index_builder | — </dd></dl>
+
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
@@ -185,8 +193,10 @@ Static Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Очистка БД, анализ, индексация
-@io — | сигналы progress/current_file/finished(int)/error(str)</pre> 
+
+<p>Очистка БД, анализ, индексация </p>
+<dl class="section user"><dt>input | output</dt><dd>— | сигналы progress/current_file/finished(int)/error(str) </dd></dl>
+
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>

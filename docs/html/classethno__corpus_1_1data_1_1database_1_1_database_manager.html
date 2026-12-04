@@ -111,22 +111,32 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classethno__co
   <div class="headertitle"><div class="title">ethno_corpus.data.database.DatabaseManager Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>SQLite-хранилище документов  
+ <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a9aa6e7812c0b6d7b5d61a240168dbe88" id="r_a9aa6e7812c0b6d7b5d61a240168dbe88"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9aa6e7812c0b6d7b5d61a240168dbe88">__init__</a> (self, Path db_path=DB_PATH)</td></tr>
+<tr class="memdesc:a9aa6e7812c0b6d7b5d61a240168dbe88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Открывает БД, создаёт схему  <br /></td></tr>
 <tr class="memitem:a4cc008455f6781229ab710d7983d94f1" id="r_a4cc008455f6781229ab710d7983d94f1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4cc008455f6781229ab710d7983d94f1">init_db</a> (self)</td></tr>
+<tr class="memdesc:a4cc008455f6781229ab710d7983d94f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт таблицы  <br /></td></tr>
 <tr class="memitem:a69a833c36a1dd97a21feedb59a2907bb" id="r_a69a833c36a1dd97a21feedb59a2907bb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a69a833c36a1dd97a21feedb59a2907bb">add_document</a> (self, <a class="el" href="classethno__corpus_1_1data_1_1models_1_1_document.html">Document</a> doc)</td></tr>
+<tr class="memdesc:a69a833c36a1dd97a21feedb59a2907bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Добавляет/обновляет документ  <br /></td></tr>
 <tr class="memitem:a938d5a8467d4dfb68e129db401518e4f" id="r_a938d5a8467d4dfb68e129db401518e4f"><td class="memItemLeft">Optional[<a class="el" href="classethno__corpus_1_1data_1_1models_1_1_document.html">Document</a>]&#160;</td><td class="memItemRight"><a class="el" href="#a938d5a8467d4dfb68e129db401518e4f">get_document</a> (self, int doc_id)</td></tr>
+<tr class="memdesc:a938d5a8467d4dfb68e129db401518e4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Документ по id.  <br /></td></tr>
 <tr class="memitem:a74cb91a95cc4496dee4a479c813f6748" id="r_a74cb91a95cc4496dee4a479c813f6748"><td class="memItemLeft">List[<a class="el" href="classethno__corpus_1_1data_1_1models_1_1_document.html">Document</a>]&#160;</td><td class="memItemRight"><a class="el" href="#a74cb91a95cc4496dee4a479c813f6748">get_all_documents</a> (self)</td></tr>
+<tr class="memdesc:a74cb91a95cc4496dee4a479c813f6748"><td class="mdescLeft">&#160;</td><td class="mdescRight">Все документы  <br /></td></tr>
 <tr class="memitem:acbeada8a1c70280ca8cfddc8153be043" id="r_acbeada8a1c70280ca8cfddc8153be043"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acbeada8a1c70280ca8cfddc8153be043">clear_all</a> (self)</td></tr>
+<tr class="memdesc:acbeada8a1c70280ca8cfddc8153be043"><td class="mdescLeft">&#160;</td><td class="mdescRight">Удаляет все документы  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:acc2f52794f7af1f653bad6d310fd91c2" id="r_acc2f52794f7af1f653bad6d310fd91c2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acc2f52794f7af1f653bad6d310fd91c2">db_path</a> = db_path</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><pre class="fragment">@brief SQLite-хранилище документов</pre> </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<div class="textblock"><p>SQLite-хранилище документов </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a9aa6e7812c0b6d7b5d61a240168dbe88" name="a9aa6e7812c0b6d7b5d61a240168dbe88"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9aa6e7812c0b6d7b5d61a240168dbe88">&#9670;&#160;</a></span>__init__()</h2>
 
@@ -145,8 +155,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Открывает БД, создаёт схему
-@io db_path:Path | —</pre> 
+
+<p>Открывает БД, создаёт схему </p>
+<dl class="section user"><dt>input | output</dt><dd>db_path:Path | — </dd></dl>
+
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
@@ -168,8 +180,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Добавляет/обновляет документ
-@io doc:Document | int (id)</pre> 
+
+<p>Добавляет/обновляет документ </p>
+<dl class="section user"><dt>input | output</dt><dd>doc:<a class="el" href="classethno__corpus_1_1data_1_1models_1_1_document.html" title="Документ корпуса">Document</a> | int (id) </dd></dl>
+
 </div>
 </div>
 <a id="acbeada8a1c70280ca8cfddc8153be043" name="acbeada8a1c70280ca8cfddc8153be043"></a>
@@ -186,8 +200,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Удаляет все документы
-@io — | —</pre> 
+
+<p>Удаляет все документы </p>
+<dl class="section user"><dt>input | output</dt><dd>— | — </dd></dl>
+
 </div>
 </div>
 <a id="a74cb91a95cc4496dee4a479c813f6748" name="a74cb91a95cc4496dee4a479c813f6748"></a>
@@ -204,8 +220,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Все документы
-@io — | List[Document]</pre> 
+
+<p>Все документы </p>
+<dl class="section user"><dt>input | output</dt><dd>— | List[<a class="el" href="classethno__corpus_1_1data_1_1models_1_1_document.html" title="Документ корпуса">Document</a>] </dd></dl>
+
 </div>
 </div>
 <a id="a938d5a8467d4dfb68e129db401518e4f" name="a938d5a8467d4dfb68e129db401518e4f"></a>
@@ -226,8 +244,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Документ по id
-@io doc_id:int | Document? (None если нет)</pre> 
+
+<p>Документ по id. </p>
+<dl class="section user"><dt>input | output</dt><dd>doc_id:int | <a class="el" href="classethno__corpus_1_1data_1_1models_1_1_document.html" title="Документ корпуса">Document</a>? (None если нет) </dd></dl>
+
 </div>
 </div>
 <a id="a4cc008455f6781229ab710d7983d94f1" name="a4cc008455f6781229ab710d7983d94f1"></a>
@@ -244,8 +264,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Создаёт таблицы
-@io — | —</pre> 
+
+<p>Создаёт таблицы </p>
+<dl class="section user"><dt>input | output</dt><dd>— | — </dd></dl>
+
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>

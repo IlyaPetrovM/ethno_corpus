@@ -13,8 +13,7 @@ logger = get_logger(__name__)
 
 
 def main():
-    """@brief Точка входа GUI
-    @io argv[1]=папка (опц.) | exit code"""
+    """@brief Точка входа GUI @io argv[1]=папка (опц.) | exit code"""
     logger.info("Starting application...")
     app = QApplication(sys.argv)
 

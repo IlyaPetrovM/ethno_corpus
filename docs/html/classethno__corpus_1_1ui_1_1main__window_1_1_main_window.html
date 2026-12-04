@@ -111,6 +111,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classethno__co
   <div class="headertitle"><div class="title">ethno_corpus.ui.main_window.MainWindow Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Главное окно: дерево + поиск  
+ <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for ethno_corpus.ui.main_window.MainWindow:</div>
 <div class="dyncontent">
@@ -121,16 +124,27 @@ Inheritance diagram for ethno_corpus.ui.main_window.MainWindow:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:acd786e4e6980da57f12663b7259c0793" id="r_acd786e4e6980da57f12663b7259c0793"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acd786e4e6980da57f12663b7259c0793">__init__</a> (self, str input_dir=None)</td></tr>
+<tr class="memdesc:acd786e4e6980da57f12663b7259c0793"><td class="mdescLeft">&#160;</td><td class="mdescRight">Строит UI, сканирует папку  <br /></td></tr>
 <tr class="memitem:ab0f20c0f7d2b99ef97bc9637014fe751" id="r_ab0f20c0f7d2b99ef97bc9637014fe751"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab0f20c0f7d2b99ef97bc9637014fe751">populate_tree</a> (self)</td></tr>
+<tr class="memdesc:ab0f20c0f7d2b99ef97bc9637014fe751"><td class="mdescLeft">&#160;</td><td class="mdescRight">Дерево документов год → место  <br /></td></tr>
 <tr class="memitem:a86eee2982565694905cae1e17e1ed039" id="r_a86eee2982565694905cae1e17e1ed039"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a86eee2982565694905cae1e17e1ed039">on_analyze_clicked</a> (self)</td></tr>
+<tr class="memdesc:a86eee2982565694905cae1e17e1ed039"><td class="mdescLeft">&#160;</td><td class="mdescRight">Запуск анализа в потоке  <br /></td></tr>
 <tr class="memitem:a19d4622988abca89f8e6f17c646fe581" id="r_a19d4622988abca89f8e6f17c646fe581"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a19d4622988abca89f8e6f17c646fe581">on_progress</a> (self, int value)</td></tr>
+<tr class="memdesc:a19d4622988abca89f8e6f17c646fe581"><td class="mdescLeft">&#160;</td><td class="mdescRight">Обновляет прогресс-бар  <br /></td></tr>
 <tr class="memitem:a98dad0075b7b856ff0eb96d441e08dd3" id="r_a98dad0075b7b856ff0eb96d441e08dd3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a98dad0075b7b856ff0eb96d441e08dd3">on_current_file</a> (self, str file_info)</td></tr>
+<tr class="memdesc:a98dad0075b7b856ff0eb96d441e08dd3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Показывает текущий файл  <br /></td></tr>
 <tr class="memitem:a5ef99bbb0ff1a7b5a45a3663849d820f" id="r_a5ef99bbb0ff1a7b5a45a3663849d820f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5ef99bbb0ff1a7b5a45a3663849d820f">on_analysis_finished</a> (self, int count)</td></tr>
+<tr class="memdesc:a5ef99bbb0ff1a7b5a45a3663849d820f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Завершение анализа  <br /></td></tr>
 <tr class="memitem:a763114a52cef32370dc69ef913048c3b" id="r_a763114a52cef32370dc69ef913048c3b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a763114a52cef32370dc69ef913048c3b">on_analysis_error</a> (self, str error)</td></tr>
+<tr class="memdesc:a763114a52cef32370dc69ef913048c3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Показ ошибки анализа  <br /></td></tr>
 <tr class="memitem:ae3886de4559a57130326076ba2433576" id="r_ae3886de4559a57130326076ba2433576"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae3886de4559a57130326076ba2433576">on_tree_item_clicked</a> (self, QTreeWidgetItem item, int column)</td></tr>
+<tr class="memdesc:ae3886de4559a57130326076ba2433576"><td class="mdescLeft">&#160;</td><td class="mdescRight">Открывает документ в Word.  <br /></td></tr>
 <tr class="memitem:acf6b01c0fc55ae670911cf61a6871b11" id="r_acf6b01c0fc55ae670911cf61a6871b11"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acf6b01c0fc55ae670911cf61a6871b11">perform_search</a> (self, str query)</td></tr>
+<tr class="memdesc:acf6b01c0fc55ae670911cf61a6871b11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Поиск и показ результатов  <br /></td></tr>
 <tr class="memitem:abbcd196b4c0acebbe0231410f5214b27" id="r_abbcd196b4c0acebbe0231410f5214b27"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abbcd196b4c0acebbe0231410f5214b27">on_select_folder</a> (self)</td></tr>
+<tr class="memdesc:abbcd196b4c0acebbe0231410f5214b27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Диалог выбора папки, пересканирование  <br /></td></tr>
 <tr class="memitem:a7f5187e4603f8510719f01d313ca2d7e" id="r_a7f5187e4603f8510719f01d313ca2d7e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7f5187e4603f8510719f01d313ca2d7e">reload_documents</a> (self, Path folder_path)</td></tr>
+<tr class="memdesc:a7f5187e4603f8510719f01d313ca2d7e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Пересканирует папку, обновляет дерево  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -156,7 +170,8 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a15754b75b6d7e438f6a22e808210a45d" id="r_a15754b75b6d7e438f6a22e808210a45d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a15754b75b6d7e438f6a22e808210a45d">on_analysis_error</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><pre class="fragment">@brief Главное окно: дерево + поиск</pre> </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<div class="textblock"><p>Главное окно: дерево + поиск </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="acd786e4e6980da57f12663b7259c0793" name="acd786e4e6980da57f12663b7259c0793"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acd786e4e6980da57f12663b7259c0793">&#9670;&#160;</a></span>__init__()</h2>
 
@@ -175,8 +190,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Строит UI, сканирует папку
-@io input_dir:str? | —</pre> 
+
+<p>Строит UI, сканирует папку </p>
+<dl class="section user"><dt>input | output</dt><dd>input_dir:str? | — </dd></dl>
+
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
@@ -198,8 +215,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Показ ошибки анализа
-@io error:str | —</pre> 
+
+<p>Показ ошибки анализа </p>
+<dl class="section user"><dt>input | output</dt><dd>error:str | — </dd></dl>
+
 </div>
 </div>
 <a id="a5ef99bbb0ff1a7b5a45a3663849d820f" name="a5ef99bbb0ff1a7b5a45a3663849d820f"></a>
@@ -220,8 +239,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Завершение анализа
-@io count:int | —</pre> 
+
+<p>Завершение анализа </p>
+<dl class="section user"><dt>input | output</dt><dd>count:int | — </dd></dl>
+
 </div>
 </div>
 <a id="a86eee2982565694905cae1e17e1ed039" name="a86eee2982565694905cae1e17e1ed039"></a>
@@ -238,8 +259,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Запуск анализа в потоке
-@io — | —</pre> 
+
+<p>Запуск анализа в потоке </p>
+<dl class="section user"><dt>input | output</dt><dd>— | — </dd></dl>
+
 </div>
 </div>
 <a id="a98dad0075b7b856ff0eb96d441e08dd3" name="a98dad0075b7b856ff0eb96d441e08dd3"></a>
@@ -260,8 +283,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Показывает текущий файл
-@io file_info:str | —</pre> 
+
+<p>Показывает текущий файл </p>
+<dl class="section user"><dt>input | output</dt><dd>file_info:str | — </dd></dl>
+
 </div>
 </div>
 <a id="a19d4622988abca89f8e6f17c646fe581" name="a19d4622988abca89f8e6f17c646fe581"></a>
@@ -282,8 +307,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Обновляет прогресс-бар
-@io value:int (0..100) | —</pre> 
+
+<p>Обновляет прогресс-бар </p>
+<dl class="section user"><dt>input | output</dt><dd>value:int (0..100) | — </dd></dl>
+
 </div>
 </div>
 <a id="abbcd196b4c0acebbe0231410f5214b27" name="abbcd196b4c0acebbe0231410f5214b27"></a>
@@ -300,8 +327,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Диалог выбора папки, пересканирование
-@io — | —</pre> 
+
+<p>Диалог выбора папки, пересканирование </p>
+<dl class="section user"><dt>input | output</dt><dd>— | — </dd></dl>
+
 </div>
 </div>
 <a id="ae3886de4559a57130326076ba2433576" name="ae3886de4559a57130326076ba2433576"></a>
@@ -327,8 +356,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Открывает документ в Word
-@io item:QTreeWidgetItem, column:int | —</pre> 
+
+<p>Открывает документ в Word. </p>
+<dl class="section user"><dt>input | output</dt><dd>item:QTreeWidgetItem, column:int | — </dd></dl>
+
 </div>
 </div>
 <a id="acf6b01c0fc55ae670911cf61a6871b11" name="acf6b01c0fc55ae670911cf61a6871b11"></a>
@@ -349,8 +380,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Поиск и показ результатов
-@io query:str | —</pre> 
+
+<p>Поиск и показ результатов </p>
+<dl class="section user"><dt>input | output</dt><dd>query:str | — </dd></dl>
+
 </div>
 </div>
 <a id="ab0f20c0f7d2b99ef97bc9637014fe751" name="ab0f20c0f7d2b99ef97bc9637014fe751"></a>
@@ -367,8 +400,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Дерево документов год → место
-@io — | —</pre> 
+
+<p>Дерево документов год → место </p>
+<dl class="section user"><dt>input | output</dt><dd>— | — </dd></dl>
+
 </div>
 </div>
 <a id="a7f5187e4603f8510719f01d313ca2d7e" name="a7f5187e4603f8510719f01d313ca2d7e"></a>
@@ -389,8 +424,10 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<pre class="fragment">@brief Пересканирует папку, обновляет дерево
-@io folder_path:Path | —</pre> 
+
+<p>Пересканирует папку, обновляет дерево </p>
+<dl class="section user"><dt>input | output</dt><dd>folder_path:Path | — </dd></dl>
+
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
