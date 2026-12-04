@@ -3,9 +3,17 @@ from PyQt5.QtCore import Qt
 
 
 class TextViewerWindow(QMainWindow):
-    """@brief Окно просмотра текста"""
+    """!
+    @brief Окно просмотра текста
+    """
     def __init__(self, file_name: str, content: str, passport: str = "", highlighted_words: list = None):
-        """@brief Показывает паспорт и текст с подсветкой @io file_name:str, content:str, passport:str='', highlighted_words:list? | —"""
+        """!
+        @brief Показывает паспорт и текст с подсветкой
+        @param file_name str
+        @param content str
+        @param passport str=''
+        @param highlighted_words list?
+        """
         super().__init__()
         self.setWindowTitle(f"Просмотр: {file_name}")
         self.setGeometry(200, 200, 800, 600)

@@ -10,11 +10,19 @@ logger = get_logger(__name__)
 
 
 class DocumentAnalyzer:
-    """@brief Парсер документов .docx/.doc/.txt"""
+    """!
+    @brief Парсер документов .docx/.doc/.txt
+    """
 
     @staticmethod
     def analyze_file(file_path: str, location: Optional[str] = None, year: Optional[int] = None) -> Optional[Document]:
-        """@brief Файл в Document @io file_path:str, location:str?, year:int? | Document? (None: нет файла/формат/пусто)"""
+        """!
+        @brief Файл в Document
+        @param file_path str
+        @param location str?
+        @param year int?
+        @return Document? (None: нет файла/формат/пусто)
+        """
         path = Path(file_path)
 
         if not path.exists():
@@ -63,7 +71,11 @@ class DocumentAnalyzer:
 
     @staticmethod
     def _parse_docx(file_path: str) -> str:
-        """@brief Текст из .docx @io file_path:str | str ('' при ошибке)"""
+        """!
+        @brief Текст из .docx
+        @param file_path str
+        @return str ('' при ошибке)
+        """
         try:
             doc = DocxDocument(file_path)
             paragraphs = [p.text for p in doc.paragraphs if p.text.strip()]
@@ -74,7 +86,11 @@ class DocumentAnalyzer:
 
     @staticmethod
     def _parse_doc(file_path: str) -> str:
-        """@brief Текст из .doc через конвертацию, иначе fallback @io file_path:str | str"""
+        """!
+        @brief Текст из .doc через конвертацию, иначе fallback
+        @param file_path str
+        @return str
+        """
         try:
             from doc2docx import convert
             import tempfile
@@ -104,7 +120,11 @@ class DocumentAnalyzer:
 
     @staticmethod
     def _parse_doc_fallback(file_path: str) -> str:
-        """@brief Текст из .doc подбором кодировки (кириллица) @io file_path:str | str"""
+        """!
+        @brief Текст из .doc подбором кодировки (кириллица)
+        @param file_path str
+        @return str
+        """
         try:
             with open(file_path, 'rb') as f:
                 content = f.read()
@@ -143,7 +163,11 @@ class DocumentAnalyzer:
 
     @staticmethod
     def _parse_txt(file_path: str) -> str:
-        """@brief Текст из .txt @io file_path:str | str ('' при ошибке)"""
+        """!
+        @brief Текст из .txt
+        @param file_path str
+        @return str ('' при ошибке)
+        """
         try:
             with open(file_path, 'r', encoding='utf-8', errors='replace') as f:
                 return f.read()
@@ -153,7 +177,11 @@ class DocumentAnalyzer:
 
     @staticmethod
     def _extract_passport(content: str) -> str:
-        """@brief Первый абзац как паспорт @io content:str | str (<=500 симв., иначе 'Паспорт не найден')"""
+        """!
+        @brief Первый абзац как паспорт
+        @param content str
+        @return str (<=500 симв., иначе 'Паспорт не найден')
+        """
         lines = content.split('\n')
         passport_lines = []
 

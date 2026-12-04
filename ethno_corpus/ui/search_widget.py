@@ -8,9 +8,13 @@ logger = get_logger(__name__)
 
 
 class SearchWidget(QWidget):
-    """@brief Поле запроса и список результатов"""
+    """!
+    @brief Поле запроса и список результатов
+    """
     def __init__(self):
-        """@brief Строит виджет @io — | —"""
+        """!
+        @brief Строит виджет
+        """
         super().__init__()
         self.on_search_callback = None
         self.tree_widget = None
@@ -43,7 +47,9 @@ class SearchWidget(QWidget):
         self.setLayout(layout)
 
     def on_search_clicked(self):
-        """@brief Читает запрос, шлёт сигнал поиска @io — | —"""
+        """!
+        @brief Читает запрос, шлёт сигнал поиска
+        """
         query = self.search_input.text().strip()
         if not query or not self.on_search_callback:
             return
@@ -53,7 +59,12 @@ class SearchWidget(QWidget):
 
     @staticmethod
     def _file_color(file_path: str, color_cache: dict) -> str:
-        """@brief Стабильный цвет файла @io file_path:str, color_cache:dict | str (HEX)"""
+        """!
+        @brief Стабильный цвет файла
+        @param file_path str
+        @param color_cache dict
+        @return str (HEX)
+        """
         if file_path not in color_cache:
             hue = random.uniform(0, 360)
             r, g, b = hpluv_to_rgb([hue, 100, 95])
@@ -63,7 +74,10 @@ class SearchWidget(QWidget):
         return color_cache[file_path]
 
     def display_results(self, results: list):
-        """@brief Показ результатов с подсветкой @io results:list | —"""
+        """!
+        @brief Показ результатов с подсветкой
+        @param results list
+        """
         self.results_browser.clear()
         self.results_count_label.setText(f"Результатов: {len(results)}")
         self.search_results = results
@@ -84,7 +98,10 @@ class SearchWidget(QWidget):
         self.results_browser.setHtml(html_content)
 
     def on_result_clicked(self, url: QUrl):
-        """@brief Клик по результату открывает документ в дереве @io url:QUrl | —"""
+        """!
+        @brief Клик по результату открывает документ в дереве
+        @param url QUrl
+        """
         if not self.tree_widget:
             return
 
@@ -102,7 +119,10 @@ class SearchWidget(QWidget):
                 pass
 
     def navigate_tree_to_document(self, file_path):
-        """@brief Раскрывает ветку документа в дереве @io file_path:str | —"""
+        """!
+        @brief Раскрывает ветку документа в дереве
+        @param file_path str
+        """
         if not self.tree_widget:
             return
 
@@ -115,7 +135,11 @@ class SearchWidget(QWidget):
 
         # Поиск документа в дереве по file_path
         def search_and_expand(parent_item):
-            """@brief Рекурсивный поиск и раскрытие узла @io parent_item:QTreeWidgetItem | bool (найден)"""
+            """!
+            @brief Рекурсивный поиск и раскрытие узла
+            @param parent_item QTreeWidgetItem
+            @return bool (найден)
+            """
             for i in range(parent_item.childCount()):
                 child = parent_item.child(i)
                 stored_path = child.data(0, Qt.ItemDataRole.UserRole)

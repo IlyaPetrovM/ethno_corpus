@@ -10,14 +10,21 @@ logger = get_logger(__name__)
 
 
 class DatabaseManager:
-    """@brief SQLite-хранилище документов"""
+    """!
+    @brief SQLite-хранилище документов
+    """
     def __init__(self, db_path: Path = DB_PATH):
-        """@brief Открывает БД, создаёт схему @io db_path:Path | —"""
+        """!
+        @brief Открывает БД, создаёт схему
+        @param db_path Path
+        """
         self.db_path = db_path
         self.init_db()
 
     def init_db(self):
-        """@brief Создаёт таблицы @io — | —"""
+        """!
+        @brief Создаёт таблицы
+        """
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
@@ -47,7 +54,11 @@ class DatabaseManager:
         logger.info(f"Database initialized at {self.db_path}")
 
     def add_document(self, doc: Document) -> int:
-        """@brief Добавляет/обновляет документ @io doc:Document | int (id)"""
+        """!
+        @brief Добавляет/обновляет документ
+        @param doc Document
+        @return int (id)
+        """
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
@@ -72,7 +83,11 @@ class DatabaseManager:
         return doc_id
 
     def get_document(self, doc_id: int) -> Optional[Document]:
-        """@brief Документ по id @io doc_id:int | Document? (None если нет)"""
+        """!
+        @brief Документ по id
+        @param doc_id int
+        @return Document? (None если нет)
+        """
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
@@ -96,7 +111,10 @@ class DatabaseManager:
         )
 
     def get_all_documents(self) -> List[Document]:
-        """@brief Все документы @io — | List[Document]"""
+        """!
+        @brief Все документы
+        @return List[Document]
+        """
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
@@ -120,7 +138,9 @@ class DatabaseManager:
         ]
 
     def clear_all(self):
-        """@brief Удаляет все документы @io — | —"""
+        """!
+        @brief Удаляет все документы
+        """
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
         cursor.execute("DELETE FROM documents")

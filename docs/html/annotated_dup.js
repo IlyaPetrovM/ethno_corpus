@@ -3,16 +3,16 @@ var annotated_dup =
     [ "ethno_corpus", "namespaceethno__corpus.html", [
       [ "core", "namespaceethno__corpus_1_1core.html", [
         [ "document_analyzer", "namespaceethno__corpus_1_1core_1_1document__analyzer.html", [
-          [ "DocumentAnalyzer", "classethno__corpus_1_1core_1_1document__analyzer_1_1_document_analyzer.html", "classethno__corpus_1_1core_1_1document__analyzer_1_1_document_analyzer" ]
+          [ "DocumentAnalyzer", "classethno__corpus_1_1core_1_1document__analyzer_1_1_document_analyzer.html", null ]
         ] ],
         [ "index_builder", "namespaceethno__corpus_1_1core_1_1index__builder.html", [
           [ "IndexBuilder", "classethno__corpus_1_1core_1_1index__builder_1_1_index_builder.html", "classethno__corpus_1_1core_1_1index__builder_1_1_index_builder" ]
         ] ],
         [ "morphology", "namespaceethno__corpus_1_1core_1_1morphology.html", [
-          [ "Morphology", "classethno__corpus_1_1core_1_1morphology_1_1_morphology.html", "classethno__corpus_1_1core_1_1morphology_1_1_morphology" ]
+          [ "Morphology", "classethno__corpus_1_1core_1_1morphology_1_1_morphology.html", null ]
         ] ],
         [ "passport_extractor", "namespaceethno__corpus_1_1core_1_1passport__extractor.html", [
-          [ "PassportExtractor", "classethno__corpus_1_1core_1_1passport__extractor_1_1_passport_extractor.html", "classethno__corpus_1_1core_1_1passport__extractor_1_1_passport_extractor" ]
+          [ "PassportExtractor", "classethno__corpus_1_1core_1_1passport__extractor_1_1_passport_extractor.html", null ]
         ] ],
         [ "search_engine", "namespaceethno__corpus_1_1core_1_1search__engine.html", [
           [ "SearchEngine", "classethno__corpus_1_1core_1_1search__engine_1_1_search_engine.html", "classethno__corpus_1_1core_1_1search__engine_1_1_search_engine" ]
@@ -23,8 +23,8 @@ var annotated_dup =
           [ "DatabaseManager", "classethno__corpus_1_1data_1_1database_1_1_database_manager.html", "classethno__corpus_1_1data_1_1database_1_1_database_manager" ]
         ] ],
         [ "models", "namespaceethno__corpus_1_1data_1_1models.html", [
-          [ "Document", "classethno__corpus_1_1data_1_1models_1_1_document.html", "classethno__corpus_1_1data_1_1models_1_1_document" ],
-          [ "SearchResult", "classethno__corpus_1_1data_1_1models_1_1_search_result.html", "classethno__corpus_1_1data_1_1models_1_1_search_result" ]
+          [ "Document", "classethno__corpus_1_1data_1_1models_1_1_document.html", null ],
+          [ "SearchResult", "classethno__corpus_1_1data_1_1models_1_1_search_result.html", null ]
         ] ]
       ] ],
       [ "ui", "namespaceethno__corpus_1_1ui.html", [
@@ -41,7 +41,7 @@ var annotated_dup =
       ] ],
       [ "utils", "namespaceethno__corpus_1_1utils.html", [
         [ "file_scanner", "namespaceethno__corpus_1_1utils_1_1file__scanner.html", [
-          [ "FileScanner", "classethno__corpus_1_1utils_1_1file__scanner_1_1_file_scanner.html", "classethno__corpus_1_1utils_1_1file__scanner_1_1_file_scanner" ]
+          [ "FileScanner", "classethno__corpus_1_1utils_1_1file__scanner_1_1_file_scanner.html", null ]
         ] ]
       ] ]
     ] ]
