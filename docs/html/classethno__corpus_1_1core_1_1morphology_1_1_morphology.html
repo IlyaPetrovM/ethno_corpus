@@ -1,0 +1,425 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ethno Corpus: Класс ethno_corpus.core.morphology.Morphology</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Ethno Corpus
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classethno__corpus_1_1core_1_1morphology_1_1_morphology.html','','classethno__corpus_1_1core_1_1morphology_1_1_morphology-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс ethno_corpus.core.morphology.Morphology</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Поиск по префиксам и похожести слов  
+ <a href="#details">Подробнее...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Открытые статические члены</h2></td></tr>
+<tr class="memitem:ac687ca102790cc1594139f38d4095775" id="r_ac687ca102790cc1594139f38d4095775"><td class="memItemLeft">List[str]&#160;</td><td class="memItemRight"><a class="el" href="#ac687ca102790cc1594139f38d4095775">find_prefix_matches</a> (str word, str text)</td></tr>
+<tr class="memdesc:ac687ca102790cc1594139f38d4095775"><td class="mdescLeft">&#160;</td><td class="mdescRight">Слова текста с префиксом word.  <br /></td></tr>
+<tr class="memitem:af4bc63f5a0e9c9e6ef0df0e1591d0cba" id="r_af4bc63f5a0e9c9e6ef0df0e1591d0cba"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#af4bc63f5a0e9c9e6ef0df0e1591d0cba">similarity</a> (str word1, str word2)</td></tr>
+<tr class="memdesc:af4bc63f5a0e9c9e6ef0df0e1591d0cba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Похожесть слов  <br /></td></tr>
+<tr class="memitem:a8308e9aa0e8013b632551014c15b159f" id="r_a8308e9aa0e8013b632551014c15b159f"><td class="memItemLeft">List[str]&#160;</td><td class="memItemRight"><a class="el" href="#a8308e9aa0e8013b632551014c15b159f">find_similar_words</a> (str word, str text, float min_similarity=0.8)</td></tr>
+<tr class="memdesc:a8308e9aa0e8013b632551014c15b159f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Слова текста, похожие на word.  <br /></td></tr>
+<tr class="memitem:a590ca356c15c77f19084b665d7ac7a07" id="r_a590ca356c15c77f19084b665d7ac7a07"><td class="memItemLeft">List[dict]&#160;</td><td class="memItemRight"><a class="el" href="#a590ca356c15c77f19084b665d7ac7a07">find_in_context</a> (List[str] query_words, str text, int context_words=20)</td></tr>
+<tr class="memdesc:a590ca356c15c77f19084b665d7ac7a07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вхождения (точно/префикс) с контекстом ±N слов  <br /></td></tr>
+<tr class="memitem:a66ae0e11324065c0184dc83e802315cf" id="r_a66ae0e11324065c0184dc83e802315cf"><td class="memItemLeft">List[str]&#160;</td><td class="memItemRight"><a class="el" href="#a66ae0e11324065c0184dc83e802315cf">normalize_query</a> (str query)</td></tr>
+<tr class="memdesc:a66ae0e11324065c0184dc83e802315cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Запрос в слова нижнего регистра (длина&gt;1).  <br /></td></tr>
+<tr class="memitem:a8f969e894e823f3a7db268fe5f6c8ab5" id="r_a8f969e894e823f3a7db268fe5f6c8ab5"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a8f969e894e823f3a7db268fe5f6c8ab5">highlight_word</a> (str context, str word)</td></tr>
+<tr class="memdesc:a8f969e894e823f3a7db268fe5f6c8ab5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Красная HTML-подсветка слова  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Статические открытые данные</h2></td></tr>
+<tr class="memitem:a430558413a4df7e2925c386111c0957f" id="r_a430558413a4df7e2925c386111c0957f"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a430558413a4df7e2925c386111c0957f">MIN_SIMILARITY</a> = 0.8</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Поиск по префиксам и похожести слов </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a590ca356c15c77f19084b665d7ac7a07" name="a590ca356c15c77f19084b665d7ac7a07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a590ca356c15c77f19084b665d7ac7a07">&#9670;&#160;</a></span>find_in_context()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> List[dict] ethno_corpus.core.morphology.Morphology.find_in_context </td>
+          <td>(</td>
+          <td class="paramtype">List[str]</td>          <td class="paramname"><span class="paramname"><em>query_words</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int </td>          <td class="paramname"><span class="paramname"><em>context_words</em></span><span class="paramdefsep"> = </span><span class="paramdefval">20</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Вхождения (точно/префикс) с контекстом ±N слов </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">query_words</td><td>List[str] </td></tr>
+    <tr><td class="paramname">text</td><td>str </td></tr>
+    <tr><td class="paramname">context_words</td><td>int=20 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>List[dict{position,word,context,start_in_context,context_start,context_end}] </dd></dl>
+
+</div>
+</div>
+<a id="ac687ca102790cc1594139f38d4095775" name="ac687ca102790cc1594139f38d4095775"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac687ca102790cc1594139f38d4095775">&#9670;&#160;</a></span>find_prefix_matches()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> List[str] ethno_corpus.core.morphology.Morphology.find_prefix_matches </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>word</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>text</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Слова текста с префиксом word. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">word</td><td>str </td></tr>
+    <tr><td class="paramname">text</td><td>str </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>List[str] (уникальные) </dd></dl>
+
+</div>
+</div>
+<a id="a8308e9aa0e8013b632551014c15b159f" name="a8308e9aa0e8013b632551014c15b159f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8308e9aa0e8013b632551014c15b159f">&#9670;&#160;</a></span>find_similar_words()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> List[str] ethno_corpus.core.morphology.Morphology.find_similar_words </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>word</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float </td>          <td class="paramname"><span class="paramname"><em>min_similarity</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.8</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Слова текста, похожие на word. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">word</td><td>str </td></tr>
+    <tr><td class="paramname">text</td><td>str </td></tr>
+    <tr><td class="paramname">min_similarity</td><td>float=0.8 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>List[str] </dd></dl>
+
+</div>
+</div>
+<a id="a8f969e894e823f3a7db268fe5f6c8ab5" name="a8f969e894e823f3a7db268fe5f6c8ab5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f969e894e823f3a7db268fe5f6c8ab5">&#9670;&#160;</a></span>highlight_word()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> str ethno_corpus.core.morphology.Morphology.highlight_word </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>context</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>word</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Красная HTML-подсветка слова </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">context</td><td>str </td></tr>
+    <tr><td class="paramname">word</td><td>str </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>str (HTML) </dd></dl>
+
+</div>
+</div>
+<a id="a66ae0e11324065c0184dc83e802315cf" name="a66ae0e11324065c0184dc83e802315cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66ae0e11324065c0184dc83e802315cf">&#9670;&#160;</a></span>normalize_query()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> List[str] ethno_corpus.core.morphology.Morphology.normalize_query </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>query</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Запрос в слова нижнего регистра (длина&gt;1). </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">query</td><td>str </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>List[str] </dd></dl>
+
+</div>
+</div>
+<a id="af4bc63f5a0e9c9e6ef0df0e1591d0cba" name="af4bc63f5a0e9c9e6ef0df0e1591d0cba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4bc63f5a0e9c9e6ef0df0e1591d0cba">&#9670;&#160;</a></span>similarity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> float ethno_corpus.core.morphology.Morphology.similarity </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>word1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>word2</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Похожесть слов </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">word1</td><td>str </td></tr>
+    <tr><td class="paramname">word2</td><td>str </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>float 0..1 </dd></dl>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a430558413a4df7e2925c386111c0957f" name="a430558413a4df7e2925c386111c0957f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a430558413a4df7e2925c386111c0957f">&#9670;&#160;</a></span>MIN_SIMILARITY</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float ethno_corpus.core.morphology.Morphology.MIN_SIMILARITY = 0.8</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>Объявления и описания членов класса находятся в файле:<ul>
+<li>ethno_corpus/core/<a class="el" href="morphology_8py.html">morphology.py</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespaceethno__corpus.html">ethno_corpus</a></li><li class="navelem"><a href="namespaceethno__corpus_1_1core.html">core</a></li><li class="navelem"><a href="namespaceethno__corpus_1_1core_1_1morphology.html">morphology</a></li><li class="navelem"><a href="classethno__corpus_1_1core_1_1morphology_1_1_morphology.html">Morphology</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

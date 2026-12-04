@@ -1,0 +1,17 @@
+PROJECT_NAME           = "Ethno Corpus"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = main.py build.py ethno_corpus
+FILE_PATTERNS          = *.py
+RECURSIVE              = YES
+EXCLUDE_PATTERNS       = */tests/*
+OPTIMIZE_OUTPUT_JAVA   = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+INPUT_ENCODING         = UTF-8
+DOXYFILE_ENCODING      = UTF-8
+OUTPUT_LANGUAGE        = Russian
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES

@@ -8,7 +8,13 @@ logger = get_logger(__name__)
 
 
 class SearchWidget(QWidget):
+    """!
+    @brief Поле запроса и список результатов
+    """
     def __init__(self):
+        """!
+        @brief Строит виджет
+        """
         super().__init__()
         self.on_search_callback = None
         self.tree_widget = None
@@ -41,7 +47,9 @@ class SearchWidget(QWidget):
         self.setLayout(layout)
 
     def on_search_clicked(self):
-        """Обработчик нажатия кнопки 'Искать'"""
+        """!
+        @brief Читает запрос, шлёт сигнал поиска
+        """
         query = self.search_input.text().strip()
         if not query or not self.on_search_callback:
             return
@@ -51,7 +59,12 @@ class SearchWidget(QWidget):
 
     @staticmethod
     def _file_color(file_path: str, color_cache: dict) -> str:
-        """Возвращает HEX цвет для файла: одинаковый для одного файла, разный для разных"""
+        """!
+        @brief Стабильный цвет файла
+        @param file_path str
+        @param color_cache dict
+        @return str (HEX)
+        """
         if file_path not in color_cache:
             hue = random.uniform(0, 360)
             r, g, b = hpluv_to_rgb([hue, 100, 95])
@@ -61,7 +74,10 @@ class SearchWidget(QWidget):
         return color_cache[file_path]
 
     def display_results(self, results: list):
-        """Отображает результаты поиска с подсветкой найденных слов"""
+        """!
+        @brief Показ результатов с подсветкой
+        @param results list
+        """
         self.results_browser.clear()
         self.results_count_label.setText(f"Результатов: {len(results)}")
         self.search_results = results
@@ -75,14 +91,20 @@ class SearchWidget(QWidget):
             bg_color = self._file_color(file_path, color_cache)
 
             html_content += f'<div style="margin-bottom: 4px; padding: 6px; background-color: {bg_color};">'
-            html_content += f'<a href="result_{i}" style="color: #333; text-decoration: none; line-height: 1.5;">{context}</a>'
+            file_name = result.get("file_name", "Без названия")
+            file_path = result.get("file_path", "")
+            html_content += f'<a href="result_{i}" style="color: #333; text-decoration: none; line-height: 1.5;">'
+            html_content += f'<b>{file_name}</b><br><small>{file_path}</small><br>{context}</a>'
             html_content += '</div>'
 
         html_content += '</div>'
         self.results_browser.setHtml(html_content)
 
     def on_result_clicked(self, url: QUrl):
-        """Обработчик клика на результат поиска - открывает документ в дереве"""
+        """!
+        @brief Клик по результату открывает документ в дереве
+        @param url QUrl
+        """
         if not self.tree_widget:
             return
 
@@ -100,7 +122,10 @@ class SearchWidget(QWidget):
                 pass
 
     def navigate_tree_to_document(self, file_path):
-        """Открывает документ в дереве: закрывает предыдущую ветку, раскрывает новую"""
+        """!
+        @brief Раскрывает ветку документа в дереве
+        @param file_path str
+        """
         if not self.tree_widget:
             return
 
@@ -113,6 +138,11 @@ class SearchWidget(QWidget):
 
         # Поиск документа в дереве по file_path
         def search_and_expand(parent_item):
+            """!
+            @brief Рекурсивный поиск и раскрытие узла
+            @param parent_item QTreeWidgetItem
+            @return bool (найден)
+            """
             for i in range(parent_item.childCount()):
                 child = parent_item.child(i)
                 stored_path = child.data(0, Qt.ItemDataRole.UserRole)

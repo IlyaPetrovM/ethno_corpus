@@ -13,18 +13,31 @@ logger = get_logger(__name__)
 
 
 class AnalysisWorker(QThread):
+    """!
+    @brief Фоновый анализ и индексация
+    """
     progress = pyqtSignal(int)
     current_file = pyqtSignal(str)
     finished = pyqtSignal(int)
     error = pyqtSignal(str)
 
     def __init__(self, documents, db, index_builder):
+        """!
+        @brief Задаёт список, БД, индекс
+        @param documents list[dict]
+        @param db
+        @param index_builder
+        """
         super().__init__()
         self.documents = documents
         self.db = db
         self.index_builder = index_builder
 
     def run(self):
+        """!
+        @brief Очистка БД, анализ, индексация
+        @return сигналы progress/current_file/finished(int)/error(str)
+        """
         try:
             total = len(self.documents)
             indexed_docs = []
@@ -61,7 +74,14 @@ class AnalysisWorker(QThread):
 
 
 class MainWindow(QMainWindow):
+    """!
+    @brief Главное окно: дерево + поиск
+    """
     def __init__(self, input_dir: str = None):
+        """!
+        @brief Строит UI, сканирует папку
+        @param input_dir str?
+        """
         super().__init__()
         self.setWindowTitle("Поисковик этнографического корпуса")
         self.setGeometry(100, 100, 1200, 800)
@@ -78,6 +98,14 @@ class MainWindow(QMainWindow):
         self.index_builder = IndexBuilder()
         self.analysis_worker = None
         self.input_dir_param = input_dir  # Сохранить параметр для позднейшей обработки
+        if not input_dir:
+            # После перезапуска доступен последний проиндексированный корпус,
+            # даже если папка в этом запуске еще не выбиралась.
+            self.documents = [
+                {"file_path": doc.file_path, "file_name": doc.file_name,
+                 "location": doc.location, "year": doc.year}
+                for doc in self.db.get_all_documents()
+            ]
 
         # Основной виджет
         main_widget = QWidget()
@@ -149,7 +177,9 @@ class MainWindow(QMainWindow):
         logger.info(f"Loaded {len(self.documents)} documents")
 
     def populate_tree(self):
-        """Заполняет дерево документов по году и месту"""
+        """!
+        @brief Дерево документов год → место
+        """
         years = {}
         for doc in self.documents:
             year = doc.get("year") or "Без года"
@@ -176,7 +206,9 @@ class MainWindow(QMainWindow):
                     location_item.addChild(doc_item)
 
     def on_analyze_clicked(self):
-        """Анализирует все документы"""
+        """!
+        @brief Запуск анализа в потоке
+        """
         if self.analysis_worker and self.analysis_worker.isRunning():
             QMessageBox.warning(self, "Ошибка", "Анализ уже выполняется")
             return
@@ -193,15 +225,24 @@ class MainWindow(QMainWindow):
         self.analysis_worker.start()
 
     def on_progress(self, value: int):
-        """Обновляет прогресс-бар"""
+        """!
+        @brief Обновляет прогресс-бар
+        @param value int (0..100)
+        """
         self.progress_bar.setValue(value)
 
     def on_current_file(self, file_info: str):
-        """Обновляет информацию о текущем файле"""
+        """!
+        @brief Показывает текущий файл
+        @param file_info str
+        """
         self.status_label.setText(file_info)
 
     def on_analysis_finished(self, count: int):
-        """Завершение анализа"""
+        """!
+        @brief Завершение анализа
+        @param count int
+        """
         self.progress_bar.setVisible(False)
         self.analyze_btn.setEnabled(True)
         self.status_label.setText(f"✓ Документов: {count}")
@@ -209,14 +250,21 @@ class MainWindow(QMainWindow):
         logger.info(f"Analysis completed: {count} documents indexed")
 
     def on_analysis_error(self, error: str):
-        """Ошибка при анализе"""
+        """!
+        @brief Показ ошибки анализа
+        @param error str
+        """
         self.progress_bar.setVisible(False)
         self.analyze_btn.setEnabled(True)
         QMessageBox.critical(self, "Ошибка", f"Ошибка при анализе: {error}")
         logger.error(f"Analysis error: {error}")
 
     def on_tree_item_clicked(self, item: QTreeWidgetItem, column: int):
-        """Открывает документ в Word при двойном клике"""
+        """!
+        @brief Открывает документ в Word
+        @param item QTreeWidgetItem
+        @param column int
+        """
         file_path = item.data(0, Qt.ItemDataRole.UserRole)
         if file_path:
             full_path = Path(file_path)
@@ -235,14 +283,19 @@ class MainWindow(QMainWindow):
                 logger.error(f"File not found: {file_path}")
 
     def perform_search(self, query: str):
-        """Выполняет поиск"""
+        """!
+        @brief Поиск и показ результатов
+        @param query str
+        """
         from ..core import SearchEngine
         engine = SearchEngine()
         results = engine.search(query)
         self.search_widget.display_results(results)
 
     def on_select_folder(self):
-        """Открывает диалог выбора папки и пересканирует документы"""
+        """!
+        @brief Диалог выбора папки, пересканирование
+        """
         folder = QFileDialog.getExistingDirectory(
             self,
             "Выберите папку с документами",
@@ -252,7 +305,10 @@ class MainWindow(QMainWindow):
             self.reload_documents(Path(folder))
 
     def reload_documents(self, folder_path: Path):
-        """Пересканирует документы из выбранной папки"""
+        """!
+        @brief Пересканирует папку, обновляет дерево
+        @param folder_path Path
+        """
         self.current_input_dir = folder_path
         self.documents = self.scanner.scan_documents(folder_path)
         self.tree.clear()

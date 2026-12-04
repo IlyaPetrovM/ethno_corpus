@@ -1,0 +1,375 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ethno Corpus: Класс ethno_corpus.core.document_analyzer.DocumentAnalyzer</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Ethno Corpus
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classethno__corpus_1_1core_1_1document__analyzer_1_1_document_analyzer.html','','classethno__corpus_1_1core_1_1document__analyzer_1_1_document_analyzer-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс ethno_corpus.core.document_analyzer.DocumentAnalyzer</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Парсер документов .docx/.doc/.txt.  
+ <a href="#details">Подробнее...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Открытые статические члены</h2></td></tr>
+<tr class="memitem:a7bff4eb10a7c1be879a211c76712ea41" id="r_a7bff4eb10a7c1be879a211c76712ea41"><td class="memItemLeft">Optional[<a class="el" href="classethno__corpus_1_1data_1_1models_1_1_document.html">Document</a>]&#160;</td><td class="memItemRight"><a class="el" href="#a7bff4eb10a7c1be879a211c76712ea41">analyze_file</a> (str file_path, Optional[str] location=None, Optional[int] year=None)</td></tr>
+<tr class="memdesc:a7bff4eb10a7c1be879a211c76712ea41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Файл в <a class="el" href="classethno__corpus_1_1data_1_1models_1_1_document.html" title="Документ корпуса">Document</a>.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-static-methods" class="groupheader"><a id="pro-static-methods" name="pro-static-methods"></a>
+Защищенные статические члены</h2></td></tr>
+<tr class="memitem:a82b29ec0379b2ce723c8d1ad74eadbde" id="r_a82b29ec0379b2ce723c8d1ad74eadbde"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a82b29ec0379b2ce723c8d1ad74eadbde">_parse_docx</a> (str file_path)</td></tr>
+<tr class="memdesc:a82b29ec0379b2ce723c8d1ad74eadbde"><td class="mdescLeft">&#160;</td><td class="mdescRight">Текст из .docx.  <br /></td></tr>
+<tr class="memitem:abbe09b25bdb639a922b695c075e6a3f9" id="r_abbe09b25bdb639a922b695c075e6a3f9"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#abbe09b25bdb639a922b695c075e6a3f9">_parse_doc</a> (str file_path)</td></tr>
+<tr class="memdesc:abbe09b25bdb639a922b695c075e6a3f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Текст из .doc через конвертацию, иначе fallback.  <br /></td></tr>
+<tr class="memitem:aace49230cd7c9cd464e4f36500fb7ce1" id="r_aace49230cd7c9cd464e4f36500fb7ce1"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#aace49230cd7c9cd464e4f36500fb7ce1">_parse_doc_fallback</a> (str file_path)</td></tr>
+<tr class="memdesc:aace49230cd7c9cd464e4f36500fb7ce1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Текст из .doc подбором кодировки (кириллица).  <br /></td></tr>
+<tr class="memitem:aec943a304a0ab5bedffa90e80be16ba8" id="r_aec943a304a0ab5bedffa90e80be16ba8"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#aec943a304a0ab5bedffa90e80be16ba8">_parse_txt</a> (str file_path)</td></tr>
+<tr class="memdesc:aec943a304a0ab5bedffa90e80be16ba8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Текст из .txt.  <br /></td></tr>
+<tr class="memitem:a2aafff564219362720b0a09761b85e2c" id="r_a2aafff564219362720b0a09761b85e2c"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a2aafff564219362720b0a09761b85e2c">_extract_passport</a> (str content)</td></tr>
+<tr class="memdesc:a2aafff564219362720b0a09761b85e2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Первый абзац как паспорт  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Парсер документов .docx/.doc/.txt. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a2aafff564219362720b0a09761b85e2c" name="a2aafff564219362720b0a09761b85e2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2aafff564219362720b0a09761b85e2c">&#9670;&#160;</a></span>_extract_passport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> str ethno_corpus.core.document_analyzer.DocumentAnalyzer._extract_passport </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>content</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Первый абзац как паспорт </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">content</td><td>str </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>str (&lt;=500 симв., иначе 'Паспорт не найден') </dd></dl>
+
+</div>
+</div>
+<a id="abbe09b25bdb639a922b695c075e6a3f9" name="abbe09b25bdb639a922b695c075e6a3f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbe09b25bdb639a922b695c075e6a3f9">&#9670;&#160;</a></span>_parse_doc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> str ethno_corpus.core.document_analyzer.DocumentAnalyzer._parse_doc </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>file_path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Текст из .doc через конвертацию, иначе fallback. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">file_path</td><td>str </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>str </dd></dl>
+
+</div>
+</div>
+<a id="aace49230cd7c9cd464e4f36500fb7ce1" name="aace49230cd7c9cd464e4f36500fb7ce1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aace49230cd7c9cd464e4f36500fb7ce1">&#9670;&#160;</a></span>_parse_doc_fallback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> str ethno_corpus.core.document_analyzer.DocumentAnalyzer._parse_doc_fallback </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>file_path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Текст из .doc подбором кодировки (кириллица). </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">file_path</td><td>str </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>str </dd></dl>
+
+</div>
+</div>
+<a id="a82b29ec0379b2ce723c8d1ad74eadbde" name="a82b29ec0379b2ce723c8d1ad74eadbde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82b29ec0379b2ce723c8d1ad74eadbde">&#9670;&#160;</a></span>_parse_docx()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> str ethno_corpus.core.document_analyzer.DocumentAnalyzer._parse_docx </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>file_path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Текст из .docx. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">file_path</td><td>str </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>str ('' при ошибке) </dd></dl>
+
+</div>
+</div>
+<a id="aec943a304a0ab5bedffa90e80be16ba8" name="aec943a304a0ab5bedffa90e80be16ba8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec943a304a0ab5bedffa90e80be16ba8">&#9670;&#160;</a></span>_parse_txt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> str ethno_corpus.core.document_analyzer.DocumentAnalyzer._parse_txt </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>file_path</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Текст из .txt. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">file_path</td><td>str </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>str ('' при ошибке) </dd></dl>
+
+</div>
+</div>
+<a id="a7bff4eb10a7c1be879a211c76712ea41" name="a7bff4eb10a7c1be879a211c76712ea41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7bff4eb10a7c1be879a211c76712ea41">&#9670;&#160;</a></span>analyze_file()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"> Optional[<a class="el" href="classethno__corpus_1_1data_1_1models_1_1_document.html">Document</a>] ethno_corpus.core.document_analyzer.DocumentAnalyzer.analyze_file </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>file_path</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Optional[str] </td>          <td class="paramname"><span class="paramname"><em>location</em></span><span class="paramdefsep"> = </span><span class="paramdefval">None</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Optional[int] </td>          <td class="paramname"><span class="paramname"><em>year</em></span><span class="paramdefsep"> = </span><span class="paramdefval">None</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Файл в <a class="el" href="classethno__corpus_1_1data_1_1models_1_1_document.html" title="Документ корпуса">Document</a>. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">file_path</td><td>str </td></tr>
+    <tr><td class="paramname">location</td><td>str? </td></tr>
+    <tr><td class="paramname">year</td><td>int? </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd><a class="el" href="classethno__corpus_1_1data_1_1models_1_1_document.html" title="Документ корпуса">Document</a>? (None: нет файла/формат/пусто) </dd></dl>
+
+</div>
+</div>
+<hr/>Объявления и описания членов класса находятся в файле:<ul>
+<li>ethno_corpus/core/<a class="el" href="document__analyzer_8py.html">document_analyzer.py</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespaceethno__corpus.html">ethno_corpus</a></li><li class="navelem"><a href="namespaceethno__corpus_1_1core.html">core</a></li><li class="navelem"><a href="namespaceethno__corpus_1_1core_1_1document__analyzer.html">document_analyzer</a></li><li class="navelem"><a href="classethno__corpus_1_1core_1_1document__analyzer_1_1_document_analyzer.html">DocumentAnalyzer</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

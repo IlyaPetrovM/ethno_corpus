@@ -13,10 +13,13 @@ logger = get_logger(__name__)
 
 
 class IndexBuilder:
-    """Строит и управляет индексом Whoosh для полнотекстового поиска"""
+    """!
+    @brief Индекс Whoosh для полнотекстового поиска
+    """
 
     SCHEMA = Schema(
         doc_id=ID(stored=True, unique=True),
+        file_path=ID(stored=True),
         file_name=TEXT(stored=True),
         content=TEXT(analyzer=SimpleAnalyzer()),  # Русский текст
         location=TEXT(stored=True),
@@ -25,11 +28,19 @@ class IndexBuilder:
     )
 
     def __init__(self, index_dir: Path = INDEX_DIR):
+        """!
+        @brief Создаёт папку индекса
+        @param index_dir Path
+        """
         self.index_dir = Path(index_dir)
         self.index_dir.mkdir(exist_ok=True)
 
     def build_index(self, documents: List[Document]) -> int:
-        """Строит индекс из списка документов. Перезаписывает существующий."""
+        """!
+        @brief Пересоздаёт индекс
+        @param documents List[Document]
+        @return int (число проиндексированных)
+        """
         logger.info(f"Building index from {len(documents)} documents...")
 
         # Удаляем старый индекс если существует
@@ -50,6 +61,7 @@ class IndexBuilder:
             try:
                 writer.add_document(
                     doc_id=str(doc.id) if doc.id else doc.file_path,
+                    file_path=str(doc.file_path),
                     file_name=doc.file_name,
                     content=doc.content,
                     location=doc.location or "",
@@ -65,7 +77,12 @@ class IndexBuilder:
         return indexed_count
 
     def search(self, query_text: str, limit: int = 100) -> List[dict]:
-        """Ищет в индексе, возвращает результаты"""
+        """!
+        @brief Поиск по полю content
+        @param query_text str
+        @param limit int=100
+        @return List[dict{doc_id,file_name,location,year,passport,score}] ([] при ошибке)
+        """
         if not exists_in(str(self.index_dir)):
             logger.warning("Index does not exist")
             return []
@@ -81,6 +98,7 @@ class IndexBuilder:
                 for hit in searcher.search(query, limit=limit):
                     results.append({
                         "doc_id": hit["doc_id"],
+                        "file_path": hit.get("file_path", ""),
                         "file_name": hit["file_name"],
                         "location": hit.get("location", ""),
                         "year": hit.get("year", 0),
@@ -96,11 +114,16 @@ class IndexBuilder:
             return []
 
     def index_exists(self) -> bool:
-        """Проверяет, существует ли индекс"""
+        """!
+        @brief Проверка наличия индекса
+        @return bool
+        """
         return exists_in(str(self.index_dir))
 
     def clear_index(self):
-        """Очищает индекс"""
+        """!
+        @brief Удаляет индекс
+        """
         if self.index_dir.exists():
             shutil.rmtree(self.index_dir)
             self.index_dir.mkdir()
