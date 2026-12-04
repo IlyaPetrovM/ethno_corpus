@@ -91,7 +91,10 @@ class SearchWidget(QWidget):
             bg_color = self._file_color(file_path, color_cache)
 
             html_content += f'<div style="margin-bottom: 4px; padding: 6px; background-color: {bg_color};">'
-            html_content += f'<a href="result_{i}" style="color: #333; text-decoration: none; line-height: 1.5;">{context}</a>'
+            file_name = result.get("file_name", "Без названия")
+            file_path = result.get("file_path", "")
+            html_content += f'<a href="result_{i}" style="color: #333; text-decoration: none; line-height: 1.5;">'
+            html_content += f'<b>{file_name}</b><br><small>{file_path}</small><br>{context}</a>'
             html_content += '</div>'
 
         html_content += '</div>'

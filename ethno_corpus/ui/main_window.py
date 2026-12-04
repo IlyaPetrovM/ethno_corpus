@@ -98,6 +98,14 @@ class MainWindow(QMainWindow):
         self.index_builder = IndexBuilder()
         self.analysis_worker = None
         self.input_dir_param = input_dir  # Сохранить параметр для позднейшей обработки
+        if not input_dir:
+            # После перезапуска доступен последний проиндексированный корпус,
+            # даже если папка в этом запуске еще не выбиралась.
+            self.documents = [
+                {"file_path": doc.file_path, "file_name": doc.file_name,
+                 "location": doc.location, "year": doc.year}
+                for doc in self.db.get_all_documents()
+            ]
 
         # Основной виджет
         main_widget = QWidget()

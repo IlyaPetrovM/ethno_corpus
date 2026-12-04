@@ -19,6 +19,7 @@ class IndexBuilder:
 
     SCHEMA = Schema(
         doc_id=ID(stored=True, unique=True),
+        file_path=ID(stored=True),
         file_name=TEXT(stored=True),
         content=TEXT(analyzer=SimpleAnalyzer()),  # Русский текст
         location=TEXT(stored=True),
@@ -60,6 +61,7 @@ class IndexBuilder:
             try:
                 writer.add_document(
                     doc_id=str(doc.id) if doc.id else doc.file_path,
+                    file_path=str(doc.file_path),
                     file_name=doc.file_name,
                     content=doc.content,
                     location=doc.location or "",
@@ -96,6 +98,7 @@ class IndexBuilder:
                 for hit in searcher.search(query, limit=limit):
                     results.append({
                         "doc_id": hit["doc_id"],
+                        "file_path": hit.get("file_path", ""),
                         "file_name": hit["file_name"],
                         "location": hit.get("location", ""),
                         "year": hit.get("year", 0),
