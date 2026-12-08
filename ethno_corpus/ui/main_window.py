@@ -1,11 +1,13 @@
 from PyQt5.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QLabel, QTreeWidget, QTreeWidgetItem, QSplitter, QProgressBar, QMessageBox, QFileDialog
 from PyQt5.QtCore import Qt, QThread, pyqtSignal
+from time import perf_counter
 import subprocess
 import os
 from pathlib import Path
 from ..utils import FileScanner, get_logger
 from ..utils.config import INPUT_DIR as DEFAULT_INPUT_DIR
-from ..core import DocumentAnalyzer, IndexBuilder
+from ..core.document_analyzer import DocumentAnalyzer
+from ..core.index_builder import IndexBuilder
 from ..data import DatabaseManager
 from .search_widget import SearchWidget
 
@@ -77,12 +79,15 @@ class MainWindow(QMainWindow):
     """!
     @brief Главное окно: дерево + поиск
     """
-    def __init__(self, input_dir: str = None):
+    def __init__(self, input_dir: str = None, startup_progress=None):
         """!
         @brief Строит UI, сканирует папку
         @param input_dir str?
         """
+        started_at = perf_counter()
         super().__init__()
+        self._startup_progress = startup_progress
+        self._report_startup(10, "Подготовка базы данных…")
         self.setWindowTitle("Поисковик этнографического корпуса")
         self.setGeometry(100, 100, 1200, 800)
 
@@ -96,6 +101,7 @@ class MainWindow(QMainWindow):
         self.documents = []  # Пусто по умолчанию, пока пользователь не выберет папку
         self.db = DatabaseManager()
         self.index_builder = IndexBuilder()
+        self._report_startup(35, "Загрузка сохранённых документов…")
         self.analysis_worker = None
         self.input_dir_param = input_dir  # Сохранить параметр для позднейшей обработки
         if not input_dir:
@@ -106,6 +112,7 @@ class MainWindow(QMainWindow):
                  "location": doc.location, "year": doc.year}
                 for doc in self.db.get_all_documents()
             ]
+        self._report_startup(55, "Построение интерфейса…")
 
         # Основной виджет
         main_widget = QWidget()
@@ -174,7 +181,14 @@ class MainWindow(QMainWindow):
         if self.input_dir_param:
             self.reload_documents(self.current_input_dir)
 
-        logger.info(f"Loaded {len(self.documents)} documents")
+        elapsed = perf_counter() - started_at
+        logger.info(f"Loaded {len(self.documents)} documents in {elapsed:.3f}s")
+        self._report_startup(100, "Готово")
+
+    def _report_startup(self, value: int, message: str):
+        """Report startup progress to the optional splash screen."""
+        if self._startup_progress:
+            self._startup_progress(value, message)
 
     def populate_tree(self):
         """!

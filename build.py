@@ -2,7 +2,7 @@
 """Build debug and release Windows executables.
 
 Usage: python build.py [debug|release|all]
-Artifacts are written to ``dist/debug`` and ``dist/release``.
+Artifacts are written to ``dist/debug/<name>`` and ``dist/release/<name>``.
 """
 
 import argparse
@@ -27,13 +27,16 @@ def build(mode: str) -> Path:
             shutil.rmtree(child)
         else:
             child.unlink()
-    for old_exe in dist_dir.glob(f"{name}*"):
-        if old_exe.is_file():
-            old_exe.unlink()
+    output_dir = dist_dir / name
+    if output_dir.exists():
+        shutil.rmtree(output_dir)
+    old_exe = dist_dir / f"{name}.exe"
+    if old_exe.exists():
+        old_exe.unlink()
 
     command = [
         sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
-        "--onefile", "--name", name,
+        "--onedir", "--name", name,
         "--workpath", str(work_dir), "--distpath", str(dist_dir),
         "--specpath", str(work_dir), "--optimize", "2" if release else "0",
         "--console" if not release else "--windowed", "main.py",
@@ -47,7 +50,7 @@ def build(mode: str) -> Path:
 
     print(f"Building {mode}: {' '.join(command)}")
     subprocess.run(command, cwd=ROOT, check=True)
-    exe_path = dist_dir / f"{name}.exe"
+    exe_path = output_dir / f"{name}.exe"
     if not exe_path.exists():
         raise FileNotFoundError(f"PyInstaller не создал {exe_path}")
     print(f"{mode}: {exe_path} ({exe_path.stat().st_size / (1024 * 1024):.1f} MB)")

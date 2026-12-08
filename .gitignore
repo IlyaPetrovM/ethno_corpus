@@ -20,3 +20,6 @@ dist/*
 ethno_corpus_temp
 .gitignore
 .claude/
+installer/*
+issues.md
+importtime.log
