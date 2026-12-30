@@ -137,6 +137,36 @@ class DatabaseManager:
             for row in rows
         ]
 
+    def get_document_metadata(self) -> List[Document]:
+        """Return document rows needed to build the UI tree.
+
+        The full corpus text can be very large.  Startup must not load it into
+        Python merely to display file names, locations and years.
+        """
+        conn = sqlite3.connect(self.db_path)
+        cursor = conn.cursor()
+        cursor.execute(
+            """SELECT id, file_path, file_name, location, year, passport,
+                      analyzed_at, file_modified_at
+               FROM documents"""
+        )
+        rows = cursor.fetchall()
+        conn.close()
+
+        return [
+            Document(
+                id=row[0],
+                file_path=row[1],
+                file_name=row[2],
+                location=row[3],
+                year=row[4],
+                passport=row[5],
+                analyzed_at=row[6],
+                file_modified_at=row[7],
+            )
+            for row in rows
+        ]
+
     def clear_all(self):
         """!
         @brief Удаляет все документы

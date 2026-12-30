@@ -1,8 +1,10 @@
 import os
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 from datetime import datetime
 from typing import Optional
-from docx import Document as DocxDocument
 from ..utils.logger import get_logger
 from ..data import Document
 
@@ -77,6 +79,9 @@ class DocumentAnalyzer:
         @return str ('' при ошибке)
         """
         try:
+            # python-docx is needed only when a DOCX is actually opened.
+            from docx import Document as DocxDocument
+
             doc = DocxDocument(file_path)
             paragraphs = [p.text for p in doc.paragraphs if p.text.strip()]
             return "\n".join(paragraphs)
@@ -87,10 +92,33 @@ class DocumentAnalyzer:
     @staticmethod
     def _parse_doc(file_path: str) -> str:
         """!
-        @brief Текст из .doc через конвертацию, иначе fallback
+        @brief Текст из .doc через antiword или конвертацию в Word
         @param file_path str
         @return str
         """
+        # antiword extracts the text directly, without starting Word. Its UTF-8
+        # mapping must be installed alongside the executable.
+        bundle_root = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
+        bundled_dir = bundle_root / "vendor" / "antiword"
+        bundled = bundled_dir / "antiword.exe"
+        antiword = str(bundled) if os.name == "nt" and bundled.is_file() else shutil.which("antiword")
+        if antiword:
+            try:
+                env = os.environ.copy()
+                if antiword == str(bundled):
+                    env["ANTIWORDHOME"] = str(bundled_dir)
+                result = subprocess.run(
+                    [antiword, "-m", "UTF-8.txt", str(Path(file_path).resolve())],
+                    capture_output=True, timeout=60, check=True, env=env,
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                )
+                text = result.stdout.decode("utf-8", errors="strict").strip()
+                if text:
+                    return text
+                logger.warning("antiword returned no text for %s", file_path)
+            except (OSError, subprocess.SubprocessError, UnicodeError) as e:
+                logger.warning("Could not parse DOC %s with antiword: %s", file_path, e)
+
         try:
             from doc2docx import convert
             import tempfile
@@ -116,7 +144,7 @@ class DocumentAnalyzer:
 
         except Exception as e:
             logger.warning(f"Could not parse DOC {file_path} with doc2docx: {e}")
-            return DocumentAnalyzer._parse_doc_fallback(file_path)
+            return ""
 
     @staticmethod
     def _parse_doc_fallback(file_path: str) -> str:

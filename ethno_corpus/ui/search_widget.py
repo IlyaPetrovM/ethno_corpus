@@ -1,7 +1,12 @@
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QPushButton, QTextBrowser, QLabel
+from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QPushButton, QTextBrowser, QLabel, QCheckBox
 from PyQt5.QtCore import Qt, QUrl
 from hsluv import hpluv_to_rgb
 import random
+import os
+import subprocess
+import sys
+from pathlib import Path
+from html import escape
 from ..utils import get_logger
 
 logger = get_logger(__name__)
@@ -34,6 +39,14 @@ class SearchWidget(QWidget):
         search_layout.addWidget(self.search_input)
         search_layout.addWidget(self.search_btn)
 
+        self.strict_checkbox = QCheckBox("Строгий поиск")
+        search_layout.addWidget(self.strict_checkbox)
+        for symbol in ("?", "*"):
+            button = QPushButton(symbol)
+            button.setMaximumWidth(32)
+            button.clicked.connect(lambda checked=False, s=symbol: self.search_input.insert(s))
+            search_layout.addWidget(button)
+
         # Результаты поиска
         self.results_count_label = QLabel("Результатов: 0")
         self.results_browser = QTextBrowser()
@@ -41,6 +54,10 @@ class SearchWidget(QWidget):
         self.results_browser.anchorClicked.connect(self.on_result_clicked)
 
         layout.addLayout(search_layout)
+        guide = QLabel("Пробел разделяет слова; ? — один символ, * — любое число символов. "
+                       "Строгий поиск: слова целиком и подряд; нестрогий: фрагменты по порядку.")
+        guide.setWordWrap(True)
+        layout.addWidget(guide)
         layout.addWidget(self.results_count_label)
         layout.addWidget(self.results_browser)
 
@@ -94,7 +111,8 @@ class SearchWidget(QWidget):
             file_name = result.get("file_name", "Без названия")
             file_path = result.get("file_path", "")
             html_content += f'<a href="result_{i}" style="color: #333; text-decoration: none; line-height: 1.5;">'
-            html_content += f'<b>{file_name}</b><br><small>{file_path}</small><br>{context}</a>'
+            html_content += f'<b>{escape(file_name)}</b><br><small>{escape(file_path)}</small><br>{context}</a>'
+            html_content += f'<br><a href="folder_{i}">Открыть папку</a> | <a href="audio_{i}">Открыть аудио</a>'
             html_content += '</div>'
 
         html_content += '</div>'
@@ -110,6 +128,27 @@ class SearchWidget(QWidget):
 
         # Парсим номер результата из URL
         anchor = url.toString()
+        if anchor.startswith(("folder_", "audio_")):
+            from PyQt5.QtWidgets import QMessageBox
+            try:
+                action, number = anchor.split("_", 1)
+                document = Path(self.search_results[int(number)]["file_path"])
+                target = document.parent
+                if action == "audio":
+                    extensions = {".mp3", ".wav", ".m4a", ".flac", ".ogg", ".wma", ".aac"}
+                    target = next((p for p in document.parent.iterdir()
+                                   if p.is_file() and p.stem.casefold() == document.stem.casefold()
+                                   and p.suffix.lower() in extensions), None)
+                    if target is None:
+                        QMessageBox.information(self, "Аудио", "Аудиофайл с таким именем не найден рядом с документом.")
+                        return
+                if os.name == "nt":
+                    os.startfile(str(target))
+                else:
+                    subprocess.Popen(["open" if sys.platform == "darwin" else "xdg-open", str(target)])
+            except (OSError, ValueError, IndexError, KeyError) as exc:
+                QMessageBox.warning(self, "Ошибка", f"Не удалось открыть: {exc}")
+            return
         if anchor.startswith("result_"):
             try:
                 result_idx = int(anchor.split("_")[1])

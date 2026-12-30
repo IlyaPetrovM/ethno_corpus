@@ -9,5 +9,5 @@ var searchData=
   ['document_6',['Document',['../classethno__corpus_1_1data_1_1models_1_1_document.html',1,'ethno_corpus::data::models']]],
   ['document_5fanalyzer_2epy_7',['document_analyzer.py',['../document__analyzer_8py.html',1,'']]],
   ['documentanalyzer_8',['DocumentAnalyzer',['../classethno__corpus_1_1core_1_1document__analyzer_1_1_document_analyzer.html',1,'ethno_corpus::core::document_analyzer']]],
-  ['documents_9',['documents',['../classethno__corpus_1_1ui_1_1main__window_1_1_analysis_worker.html#a672efae6b76e8c2bc6962928c9ec7445',1,'ethno_corpus.ui.main_window.AnalysisWorker.documents'],['../classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a33994ce097bc888bc07ba898dcf7e24f',1,'ethno_corpus.ui.main_window.MainWindow.documents']]]
+  ['documents_9',['documents',['../classethno__corpus_1_1ui_1_1main__window_1_1_analysis_worker.html#a672efae6b76e8c2bc6962928c9ec7445',1,'ethno_corpus.ui.main_window.AnalysisWorker.documents'],['../classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a920a7ef0cac94333bd330e2f954aa587',1,'ethno_corpus.ui.main_window.MainWindow.documents']]]
 ];

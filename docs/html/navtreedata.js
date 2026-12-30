@@ -52,7 +52,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "____init_____8py.html",
-"namespacemain.html#a51af30a60f9f02777c6396b8247e356f"
+"namespaceethno__corpus_1_1utils_1_1config.html#a7bd14f2111210c9c07017cfc7bcd0560"
 ];
 
 const SYNCONMSG = 'нажмите на выключить для синхронизации панелей';

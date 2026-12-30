@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['year_0',['year',['../classethno__corpus_1_1data_1_1models_1_1_document.html#ab74267d94cabc9f7096967911e151cd6',1,'ethno_corpus.data.models.Document.year'],['../classethno__corpus_1_1data_1_1models_1_1_search_result.html#a094b9a718b9901399e2457ae50b4226f',1,'ethno_corpus.data.models.SearchResult.year']]]
+  ['user_5fdata_5fdir_0',['USER_DATA_DIR',['../namespaceethno__corpus_1_1utils_1_1config.html#a7bd14f2111210c9c07017cfc7bcd0560',1,'ethno_corpus::utils::config']]]
 ];

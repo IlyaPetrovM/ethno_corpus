@@ -1,8 +1,9 @@
 var classethno__corpus_1_1ui_1_1main__window_1_1_main_window =
 [
-    [ "__init__", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#acd786e4e6980da57f12663b7259c0793", null ],
+    [ "__init__", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#abab77676969441082c4f6381d8086af9", null ],
+    [ "_open_project", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a37dec686b60fc1bd3154f3da5758c55f", null ],
     [ "on_analysis_error", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a763114a52cef32370dc69ef913048c3b", null ],
-    [ "on_analysis_finished", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a5ef99bbb0ff1a7b5a45a3663849d820f", null ],
+    [ "on_analysis_finished", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a2be32e821b34c4735ecf52e07e67a81e", null ],
     [ "on_analyze_clicked", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a86eee2982565694905cae1e17e1ed039", null ],
     [ "on_current_file", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a98dad0075b7b856ff0eb96d441e08dd3", null ],
     [ "on_progress", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a19d4622988abca89f8e6f17c646fe581", null ],
@@ -15,7 +16,7 @@ var classethno__corpus_1_1ui_1_1main__window_1_1_main_window =
     [ "analyze_btn", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a866706f5589c600a7910a095ad56ab81", null ],
     [ "current_input_dir", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a1a6f1f53e13f75deba0f27f30ff87455", null ],
     [ "db", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#aba4af3e1ec3120373abafd5d87703a81", null ],
-    [ "documents", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a33994ce097bc888bc07ba898dcf7e24f", null ],
+    [ "documents", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a920a7ef0cac94333bd330e2f954aa587", null ],
     [ "index_builder", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a4880c36a759ff59e33da2388e5e8415b", null ],
     [ "input_dir_param", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a519fb98892eca99c7d075c7a7aa994bf", null ],
     [ "on_analysis_error", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a15754b75b6d7e438f6a22e808210a45d", null ],
@@ -26,6 +27,7 @@ var classethno__corpus_1_1ui_1_1main__window_1_1_main_window =
     [ "on_select_folder", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a1f2fb714dc35150c7846d271be5cd980", null ],
     [ "on_tree_item_clicked", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a3fd8f29ccd5d8df810d6327d059bc162", null ],
     [ "progress_bar", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a54c58ec016251b45e7025759d65ea039", null ],
+    [ "project_dir", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a7068c0f7c321dc0140e90ebd74986a93", null ],
     [ "scanner", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a0f3509cd2a2dcdbc8338fa746a983a92", null ],
     [ "search_widget", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#acef7f90faac331739e4288ca273fa5e6", null ],
     [ "select_folder_btn", "classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html#a4fb3d01dd169bfb0d6d4d7eac82525ce", null ],

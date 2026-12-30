@@ -112,15 +112,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classethno__co
 </div><!--header-->
 <div class="contents">
 
-<p>Поиск: индекс + БД + контексты  
+<p>Поиск по текстам из БД с контекстом
  <a href="#details">Подробнее...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Открытые члены</h2></td></tr>
 <tr class="memitem:a08a9c0e7c4d60dd34bedcebd1def7450" id="r_a08a9c0e7c4d60dd34bedcebd1def7450"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a08a9c0e7c4d60dd34bedcebd1def7450">__init__</a> (self, index_dir=INDEX_DIR, db_path=DB_PATH)</td></tr>
 <tr class="memdesc:a08a9c0e7c4d60dd34bedcebd1def7450"><td class="mdescLeft">&#160;</td><td class="mdescRight">Открывает индекс и БД  <br /></td></tr>
-<tr class="memitem:a35a0d5f388164e88cf3bbdd3794e3326" id="r_a35a0d5f388164e88cf3bbdd3794e3326"><td class="memItemLeft">List[dict]&#160;</td><td class="memItemRight"><a class="el" href="#a35a0d5f388164e88cf3bbdd3794e3326">search</a> (self, str query, int limit=100, int context_words=20)</td></tr>
-<tr class="memdesc:a35a0d5f388164e88cf3bbdd3794e3326"><td class="mdescLeft">&#160;</td><td class="mdescRight">Поиск с контекстом и подсветкой  <br /></td></tr>
+<tr class="memitem:a8c39ce3666116832eb1a7e19b995afe5" id="r_a8c39ce3666116832eb1a7e19b995afe5"><td class="memItemLeft">List[dict]&#160;</td><td class="memItemRight"><a class="el" href="#a8c39ce3666116832eb1a7e19b995afe5">search</a> (self, str query, int limit=100, int context_words=20, bool strict=False)</td></tr>
+<tr class="memdesc:a8c39ce3666116832eb1a7e19b995afe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Поиск с контекстом и подсветкой; поддерживает * и ?  <br /></td></tr>
 <tr class="memitem:a25587de7513ac28cd27103575c74bf98" id="r_a25587de7513ac28cd27103575c74bf98"><td class="memItemLeft">List[str]&#160;</td><td class="memItemRight"><a class="el" href="#a25587de7513ac28cd27103575c74bf98">get_search_suggestions</a> (self, str query, int limit=10)</td></tr>
 <tr class="memdesc:a25587de7513ac28cd27103575c74bf98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Подсказки (сейчас слова запроса).  <br /></td></tr>
 </table><table class="memberdecls">
@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classethno__co
 <tr class="memitem:a151948ea2e113539b78dc54219a9e5ca" id="r_a151948ea2e113539b78dc54219a9e5ca"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a151948ea2e113539b78dc54219a9e5ca">morphology</a> = <a class="el" href="classethno__corpus_1_1core_1_1morphology_1_1_morphology.html">Morphology</a>()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
-<div class="textblock"><p>Поиск: индекс + БД + контексты </p>
+<div class="textblock"><p>Поиск по текстам из БД с контекстом </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
 <a id="a08a9c0e7c4d60dd34bedcebd1def7450" name="a08a9c0e7c4d60dd34bedcebd1def7450"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a08a9c0e7c4d60dd34bedcebd1def7450">&#9670;&#160;</a></span>__init__()</h2>
@@ -205,8 +205,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classethno__co
 
 </div>
 </div>
-<a id="a35a0d5f388164e88cf3bbdd3794e3326" name="a35a0d5f388164e88cf3bbdd3794e3326"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a35a0d5f388164e88cf3bbdd3794e3326">&#9670;&#160;</a></span>search()</h2>
+<a id="a8c39ce3666116832eb1a7e19b995afe5" name="a8c39ce3666116832eb1a7e19b995afe5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c39ce3666116832eb1a7e19b995afe5">&#9670;&#160;</a></span>search()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -229,17 +229,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classethno__co
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int </td>          <td class="paramname"><span class="paramname"><em>context_words</em></span><span class="paramdefsep"> = </span><span class="paramdefval">20</span>&#160;)</td>
+          <td class="paramtype">int </td>          <td class="paramname"><span class="paramname"><em>context_words</em></span><span class="paramdefsep"> = </span><span class="paramdefval">20</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool </td>          <td class="paramname"><span class="paramname"><em>strict</em></span><span class="paramdefsep"> = </span><span class="paramdefval">False</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Поиск с контекстом и подсветкой </p>
+<p>Поиск с контекстом и подсветкой; поддерживает * и ? </p>
 <dl class="params"><dt>Аргументы</dt><dd>
   <table class="params">
     <tr><td class="paramname">query</td><td>str </td></tr>
     <tr><td class="paramname">limit</td><td>int=100 </td></tr>
     <tr><td class="paramname">context_words</td><td>int=20 </td></tr>
+    <tr><td class="paramname">strict</td><td>bool: целые слова подряд </td></tr>
   </table>
   </dd>
 </dl>

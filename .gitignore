@@ -21,5 +21,6 @@ ethno_corpus_temp
 .gitignore
 .claude/
 installer/*
+!installer/ethnocorpus.nsi
 issues.md
 importtime.log

@@ -13,7 +13,7 @@ logger = get_logger(__name__)
 
 class SearchEngine:
     """!
-    @brief Поиск: индекс + БД + контексты
+    @brief Поиск по текстам из БД с контекстом
     """
 
     def __init__(self, index_dir=INDEX_DIR, db_path=DB_PATH):
@@ -26,12 +26,13 @@ class SearchEngine:
         self.db = DatabaseManager(db_path)
         self.morphology = Morphology()
 
-    def search(self, query: str, limit: int = 100, context_words: int = 20) -> List[dict]:
+    def search(self, query: str, limit: int = 100, context_words: int = 20, strict: bool = False) -> List[dict]:
         """!
-        @brief Поиск с контекстом и подсветкой
+        @brief Поиск с контекстом и подсветкой; поддерживает * и ?
         @param query str
         @param limit int=100
         @param context_words int=20
+        @param strict bool: целые слова подряд
         @return List[dict{file_name,file_path,location,year,passport,context,snippet_start,snippet_end,word_position,score}]
         """
         if not query.strip():
@@ -41,12 +42,15 @@ class SearchEngine:
 
         # Поиск выполняется по фрагментам в заданном порядке. Пунктуация
         # заменяется пробелами, поэтому запрос не зависит от знаков препинания.
-        normalized_words = self.morphology.normalize_query(query)
+        normalized_words = re.findall(r"[\w*?]+", query.lower(), flags=re.UNICODE)
         if not normalized_words:
             return []
 
-        fragments = [re.escape(word) for word in normalized_words]
-        pattern = re.compile(r".*?".join(fragments), re.IGNORECASE | re.DOTALL)
+        fragments = [re.escape(word).replace(r"\*", r"\w*").replace(r"\?", r"\w")
+                     for word in normalized_words]
+        if strict:
+            fragments = [r"(?<!\w)" + fragment + r"(?!\w)" for fragment in fragments]
+        pattern = re.compile((r"\s+" if strict else r".*?").join(fragments), re.IGNORECASE | re.DOTALL)
         documents = self.db.get_all_documents()
         search_results = []
         for doc in documents:
@@ -59,10 +63,15 @@ class SearchEngine:
             end_word = min(len(words), start_word + max(context_words * 2 + 1, 20))
             context = " ".join(words[max(0, start_word - context_words):end_word])
             # Подсветка каждого фрагмента запроса в отображаемом контексте.
-            for fragment in normalized_words:
-                context = re.sub(re.escape(fragment),
-                                 lambda m: f'<span style="color: red;"><b>{escape(m.group(0))}</b></span>',
-                                 context, flags=re.IGNORECASE)
+            highlight = re.compile("|".join(fragments), re.IGNORECASE)
+            parts = []
+            offset = 0
+            for hit in highlight.finditer(context):
+                parts.append(escape(context[offset:hit.start()]))
+                parts.append(f'<span style="color: red;"><b>{escape(hit.group(0))}</b></span>')
+                offset = hit.end()
+            parts.append(escape(context[offset:]))
+            context = "".join(parts)
             search_results.append({
                 "document_id": doc.id,
                 "file_name": doc.file_name,

@@ -17,7 +17,6 @@ a = Analysis(
         'whoosh.analysis',
         'whoosh.qparser',
         'docx',
-        'oletools',
         'sqlite3',
         'difflib',
         're',

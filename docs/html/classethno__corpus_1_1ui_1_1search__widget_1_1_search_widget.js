@@ -14,5 +14,6 @@ var classethno__corpus_1_1ui_1_1search__widget_1_1_search_widget =
     [ "search_btn", "classethno__corpus_1_1ui_1_1search__widget_1_1_search_widget.html#ae759f07d4643928c80a13e2dd8e5ea83", null ],
     [ "search_input", "classethno__corpus_1_1ui_1_1search__widget_1_1_search_widget.html#a8f4a9999a8e54186345113e419909ad1", null ],
     [ "search_results", "classethno__corpus_1_1ui_1_1search__widget_1_1_search_widget.html#a4ca2082fc4fcf78e6bd42eb735542f53", null ],
+    [ "strict_checkbox", "classethno__corpus_1_1ui_1_1search__widget_1_1_search_widget.html#a9bb3aff8270264c2138fa94099b01938", null ],
     [ "tree_widget", "classethno__corpus_1_1ui_1_1search__widget_1_1_search_widget.html#a26f7ab58030dcb56720eaf2766b52ff1", null ]
 ];

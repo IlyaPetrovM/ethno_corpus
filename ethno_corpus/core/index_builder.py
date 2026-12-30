@@ -1,9 +1,9 @@
 import shutil
 from pathlib import Path
-from typing import List, Optional
-from whoosh.fields import Schema, ID, TEXT, NUMERIC, DATETIME
-from whoosh.index import create_in, open_dir, exists_in, EmptyIndexError
-from whoosh.analysis import SimpleAnalyzer, StemmingAnalyzer
+from typing import List
+from whoosh.fields import Schema, ID, TEXT, NUMERIC
+from whoosh.index import create_in, open_dir, exists_in
+from whoosh.analysis import SimpleAnalyzer
 from whoosh.qparser import QueryParser
 from ..utils.logger import get_logger
 from ..utils.config import INDEX_DIR

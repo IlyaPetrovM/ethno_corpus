@@ -114,31 +114,53 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacebuild
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Функции</h2></td></tr>
-<tr class="memitem:a51af30a60f9f02777c6396b8247e356f" id="r_a51af30a60f9f02777c6396b8247e356f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a51af30a60f9f02777c6396b8247e356f">main</a> ()</td></tr>
-<tr class="memdesc:a51af30a60f9f02777c6396b8247e356f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сборка exe через PyInstaller.  <br /></td></tr>
+<tr class="memitem:a075841f85ddff4a22e45868a2a445f5d" id="r_a075841f85ddff4a22e45868a2a445f5d"><td class="memItemLeft">Path&#160;</td><td class="memItemRight"><a class="el" href="#a075841f85ddff4a22e45868a2a445f5d">build</a> (str mode, Path build_root=<a class="el" href="#a703469ccf39a329b4dd7c37d038ff510">ROOT</a>/&quot;build&quot;, Path dist_root=<a class="el" href="#a703469ccf39a329b4dd7c37d038ff510">ROOT</a>/&quot;dist&quot;)</td></tr>
+<tr class="memitem:a7431cb90017e54fe695b23d4190db046" id="r_a7431cb90017e54fe695b23d4190db046"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a7431cb90017e54fe695b23d4190db046">main</a> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Переменные</h2></td></tr>
-<tr class="memitem:a99e3ce94236044adb8fa539e39459598" id="r_a99e3ce94236044adb8fa539e39459598"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a99e3ce94236044adb8fa539e39459598">stdout</a></td></tr>
-<tr class="memitem:a8f6f1dbcbdfd7b09d4f76f15ea6bb8de" id="r_a8f6f1dbcbdfd7b09d4f76f15ea6bb8de"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8f6f1dbcbdfd7b09d4f76f15ea6bb8de">buffer</a></td></tr>
-<tr class="memitem:a0d30d8b83573ba0b22d1eb0722a16f11" id="r_a0d30d8b83573ba0b22d1eb0722a16f11"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0d30d8b83573ba0b22d1eb0722a16f11">encoding</a></td></tr>
+<tr class="memitem:a703469ccf39a329b4dd7c37d038ff510" id="r_a703469ccf39a329b4dd7c37d038ff510"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a703469ccf39a329b4dd7c37d038ff510">ROOT</a> = Path(__file__).parent.resolve()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
-<div class="textblock"><pre class="fragment">Сборка exe для Windows 7+
+<div class="textblock"><pre class="fragment">Build debug and release Windows executables.
 
-Использование:
-    python build.py
-
-Результат: dist/ethno_corpus.exe (150-200 МБ)
+Usage: python build.py [debug|release|all]
+Artifacts are written to ``dist/debug/&lt;name&gt;`` and ``dist/release/&lt;name&gt;``.
 </pre> </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
-<a id="a51af30a60f9f02777c6396b8247e356f" name="a51af30a60f9f02777c6396b8247e356f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a51af30a60f9f02777c6396b8247e356f">&#9670;&#160;</a></span>main()</h2>
+<a id="a075841f85ddff4a22e45868a2a445f5d" name="a075841f85ddff4a22e45868a2a445f5d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a075841f85ddff4a22e45868a2a445f5d">&#9670;&#160;</a></span>build()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">main </td>
+          <td class="memname"> Path build </td>
+          <td>(</td>
+          <td class="paramtype">str</td>          <td class="paramname"><span class="paramname"><em>mode</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Path </td>          <td class="paramname"><span class="paramname"><em>build_root</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a703469ccf39a329b4dd7c37d038ff510">ROOT</a>&#160;/&#160;&quot;build&quot;</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Path </td>          <td class="paramname"><span class="paramname"><em>dist_root</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a703469ccf39a329b4dd7c37d038ff510">ROOT</a>&#160;/&#160;&quot;dist&quot;</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7431cb90017e54fe695b23d4190db046" name="a7431cb90017e54fe695b23d4190db046"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7431cb90017e54fe695b23d4190db046">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> int main </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -146,48 +168,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespacebuild
       </table>
 </div><div class="memdoc">
 
-<p>Сборка exe через PyInstaller. </p>
-<dl class="section return"><dt>Возвращает</dt><dd>exit code (0=ок) </dd></dl>
-
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Переменные</h2>
-<a id="a8f6f1dbcbdfd7b09d4f76f15ea6bb8de" name="a8f6f1dbcbdfd7b09d4f76f15ea6bb8de"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8f6f1dbcbdfd7b09d4f76f15ea6bb8de">&#9670;&#160;</a></span>buffer</h2>
+<a id="a703469ccf39a329b4dd7c37d038ff510" name="a703469ccf39a329b4dd7c37d038ff510"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a703469ccf39a329b4dd7c37d038ff510">&#9670;&#160;</a></span>ROOT</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">build.buffer</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a0d30d8b83573ba0b22d1eb0722a16f11" name="a0d30d8b83573ba0b22d1eb0722a16f11"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0d30d8b83573ba0b22d1eb0722a16f11">&#9670;&#160;</a></span>encoding</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">build.encoding</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a99e3ce94236044adb8fa539e39459598" name="a99e3ce94236044adb8fa539e39459598"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a99e3ce94236044adb8fa539e39459598">&#9670;&#160;</a></span>stdout</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">build.stdout</td>
+          <td class="memname">build.ROOT = Path(__file__).parent.resolve()</td>
         </tr>
       </table>
 </div><div class="memdoc">

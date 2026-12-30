@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['main_0',['main',['../namespacemain.html#a51af30a60f9f02777c6396b8247e356f',1,'main.main()'],['../namespacebuild.html#a51af30a60f9f02777c6396b8247e356f',1,'build.main()']]]
+  ['load_5flast_5ffolder_0',['load_last_folder',['../namespaceethno__corpus_1_1utils_1_1config.html#ac703414d1b512fcfcfa6efc99c074fc1',1,'ethno_corpus::utils::config']]]
 ];

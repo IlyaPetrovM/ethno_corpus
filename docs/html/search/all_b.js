@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['main_0',['main',['../namespacemain.html',1,'main'],['../namespacemain.html#a51af30a60f9f02777c6396b8247e356f',1,'main.main()'],['../namespacebuild.html#a51af30a60f9f02777c6396b8247e356f',1,'build.main()']]],
+  ['main_0',['main',['../namespacemain.html',1,'main'],['../namespacemain.html#a51af30a60f9f02777c6396b8247e356f',1,'main.main()'],['../namespacebuild.html#a7431cb90017e54fe695b23d4190db046',1,'build.main()']]],
   ['main_2epy_1',['main.py',['../main_8py.html',1,'']]],
   ['main_5fwindow_2epy_2',['main_window.py',['../main__window_8py.html',1,'']]],
   ['mainwindow_3',['MainWindow',['../classethno__corpus_1_1ui_1_1main__window_1_1_main_window.html',1,'ethno_corpus::ui::main_window']]],

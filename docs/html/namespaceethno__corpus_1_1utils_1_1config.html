@@ -112,17 +112,100 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespaceethno
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:ade9f859d933f493602e0f576b3f68bf5" id="r_ade9f859d933f493602e0f576b3f68bf5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ade9f859d933f493602e0f576b3f68bf5">project_paths</a> (Path input_dir)</td></tr>
+<tr class="memitem:a663f0c46d6f7ff505443c787b3803a3e" id="r_a663f0c46d6f7ff505443c787b3803a3e"><td class="memItemLeft">None&#160;</td><td class="memItemRight"><a class="el" href="#a663f0c46d6f7ff505443c787b3803a3e">save_last_folder</a> (Path input_dir)</td></tr>
+<tr class="memitem:ac703414d1b512fcfcfa6efc99c074fc1" id="r_ac703414d1b512fcfcfa6efc99c074fc1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac703414d1b512fcfcfa6efc99c074fc1">load_last_folder</a> ()</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Переменные</h2></td></tr>
 <tr class="memitem:afea123ca1f1a8d3065cb6ae84a7ff55b" id="r_afea123ca1f1a8d3065cb6ae84a7ff55b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afea123ca1f1a8d3065cb6ae84a7ff55b">BASE_DIR</a> = Path(sys.executable).parent</td></tr>
+<tr class="memitem:ae7016497164aee9ad602820718ced5a3" id="r_ae7016497164aee9ad602820718ced5a3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae7016497164aee9ad602820718ced5a3">_local_app_data</a> = os.environ.get(&quot;LOCALAPPDATA&quot;) or os.environ.get(&quot;APPDATA&quot;)</td></tr>
+<tr class="memitem:a7bd14f2111210c9c07017cfc7bcd0560" id="r_a7bd14f2111210c9c07017cfc7bcd0560"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a7bd14f2111210c9c07017cfc7bcd0560">USER_DATA_DIR</a> = Path(<a class="el" href="#ae7016497164aee9ad602820718ced5a3">_local_app_data</a>) / &quot;EthnoCorpusData&quot; if <a class="el" href="#ae7016497164aee9ad602820718ced5a3">_local_app_data</a> else <a class="el" href="#afea123ca1f1a8d3065cb6ae84a7ff55b">BASE_DIR</a> / &quot;ethno_corpus_data&quot;</td></tr>
 <tr class="memitem:a1b3a2eb3774d64e3ae489dd179045ab4" id="r_a1b3a2eb3774d64e3ae489dd179045ab4"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a1b3a2eb3774d64e3ae489dd179045ab4">INPUT_DIR</a> = <a class="el" href="#afea123ca1f1a8d3065cb6ae84a7ff55b">BASE_DIR</a> / &quot;input&quot;</td></tr>
-<tr class="memitem:af8cbeff9be5637f6ba5235151134426b" id="r_af8cbeff9be5637f6ba5235151134426b"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#af8cbeff9be5637f6ba5235151134426b">PROCESS_DIR</a> = <a class="el" href="#afea123ca1f1a8d3065cb6ae84a7ff55b">BASE_DIR</a> / &quot;ethno_corpus_temp&quot;</td></tr>
+<tr class="memitem:af8cbeff9be5637f6ba5235151134426b" id="r_af8cbeff9be5637f6ba5235151134426b"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#af8cbeff9be5637f6ba5235151134426b">PROCESS_DIR</a> = <a class="el" href="#a7bd14f2111210c9c07017cfc7bcd0560">USER_DATA_DIR</a></td></tr>
 <tr class="memitem:a41906a3874ffab66606dfbcda7b18fff" id="r_a41906a3874ffab66606dfbcda7b18fff"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a41906a3874ffab66606dfbcda7b18fff">DB_PATH</a> = <a class="el" href="#af8cbeff9be5637f6ba5235151134426b">PROCESS_DIR</a> / &quot;corpus.db&quot;</td></tr>
 <tr class="memitem:a906c1e51806110ebb4c73912ad760b30" id="r_a906c1e51806110ebb4c73912ad760b30"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a906c1e51806110ebb4c73912ad760b30">INDEX_DIR</a> = <a class="el" href="#af8cbeff9be5637f6ba5235151134426b">PROCESS_DIR</a> / &quot;whoosh_index&quot;</td></tr>
+<tr class="memitem:a8cd5f0ef9b9bd4456376717bd4f36183" id="r_a8cd5f0ef9b9bd4456376717bd4f36183"><td class="memItemLeft">str&#160;</td><td class="memItemRight"><a class="el" href="#a8cd5f0ef9b9bd4456376717bd4f36183">LAST_FOLDER_FILE</a> = <a class="el" href="#a7bd14f2111210c9c07017cfc7bcd0560">USER_DATA_DIR</a> / &quot;last_folder.txt&quot;</td></tr>
 <tr class="memitem:a6517b49466a4594332fc18d90bbd997d" id="r_a6517b49466a4594332fc18d90bbd997d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6517b49466a4594332fc18d90bbd997d">exist_ok</a></td></tr>
 <tr class="memitem:aecb8f512bcaa40c205bc85d31785cec2" id="r_aecb8f512bcaa40c205bc85d31785cec2"><td class="memItemLeft">dict&#160;</td><td class="memItemRight"><a class="el" href="#aecb8f512bcaa40c205bc85d31785cec2">SUPPORTED_FORMATS</a> = {&quot;.doc&quot;, &quot;.docx&quot;, &quot;.txt&quot;}</td></tr>
 </table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
+<a id="ac703414d1b512fcfcfa6efc99c074fc1" name="ac703414d1b512fcfcfa6efc99c074fc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac703414d1b512fcfcfa6efc99c074fc1">&#9670;&#160;</a></span>load_last_folder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">load_last_folder </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ade9f859d933f493602e0f576b3f68bf5" name="ade9f859d933f493602e0f576b3f68bf5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade9f859d933f493602e0f576b3f68bf5">&#9670;&#160;</a></span>project_paths()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">project_paths </td>
+          <td>(</td>
+          <td class="paramtype">Path</td>          <td class="paramname"><span class="paramname"><em>input_dir</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Return the data directory, database and index for a source folder.</pre>
+</div>
+</div>
+<a id="a663f0c46d6f7ff505443c787b3803a3e" name="a663f0c46d6f7ff505443c787b3803a3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a663f0c46d6f7ff505443c787b3803a3e">&#9670;&#160;</a></span>save_last_folder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"> None save_last_folder </td>
+          <td>(</td>
+          <td class="paramtype">Path</td>          <td class="paramname"><span class="paramname"><em>input_dir</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Переменные</h2>
+<a id="ae7016497164aee9ad602820718ced5a3" name="ae7016497164aee9ad602820718ced5a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae7016497164aee9ad602820718ced5a3">&#9670;&#160;</a></span>_local_app_data</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ethno_corpus.utils.config._local_app_data = os.environ.get(&quot;LOCALAPPDATA&quot;) or os.environ.get(&quot;APPDATA&quot;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="afea123ca1f1a8d3065cb6ae84a7ff55b" name="afea123ca1f1a8d3065cb6ae84a7ff55b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afea123ca1f1a8d3065cb6ae84a7ff55b">&#9670;&#160;</a></span>BASE_DIR</h2>
 
@@ -193,6 +276,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespaceethno
 
 </div>
 </div>
+<a id="a8cd5f0ef9b9bd4456376717bd4f36183" name="a8cd5f0ef9b9bd4456376717bd4f36183"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cd5f0ef9b9bd4456376717bd4f36183">&#9670;&#160;</a></span>LAST_FOLDER_FILE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">str ethno_corpus.utils.config.LAST_FOLDER_FILE = <a class="el" href="#a7bd14f2111210c9c07017cfc7bcd0560">USER_DATA_DIR</a> / &quot;last_folder.txt&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="af8cbeff9be5637f6ba5235151134426b" name="af8cbeff9be5637f6ba5235151134426b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af8cbeff9be5637f6ba5235151134426b">&#9670;&#160;</a></span>PROCESS_DIR</h2>
 
@@ -200,7 +297,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespaceethno
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">str ethno_corpus.utils.config.PROCESS_DIR = <a class="el" href="#afea123ca1f1a8d3065cb6ae84a7ff55b">BASE_DIR</a> / &quot;ethno_corpus_temp&quot;</td>
+          <td class="memname">str ethno_corpus.utils.config.PROCESS_DIR = <a class="el" href="#a7bd14f2111210c9c07017cfc7bcd0560">USER_DATA_DIR</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -215,6 +312,20 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('namespaceethno
       <table class="memname">
         <tr>
           <td class="memname">dict ethno_corpus.utils.config.SUPPORTED_FORMATS = {&quot;.doc&quot;, &quot;.docx&quot;, &quot;.txt&quot;}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7bd14f2111210c9c07017cfc7bcd0560" name="a7bd14f2111210c9c07017cfc7bcd0560"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7bd14f2111210c9c07017cfc7bcd0560">&#9670;&#160;</a></span>USER_DATA_DIR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">str USER_DATA_DIR = Path(<a class="el" href="#ae7016497164aee9ad602820718ced5a3">_local_app_data</a>) / &quot;EthnoCorpusData&quot; if <a class="el" href="#ae7016497164aee9ad602820718ced5a3">_local_app_data</a> else <a class="el" href="#afea123ca1f1a8d3065cb6ae84a7ff55b">BASE_DIR</a> / &quot;ethno_corpus_data&quot;</td>
         </tr>
       </table>
 </div><div class="memdoc">

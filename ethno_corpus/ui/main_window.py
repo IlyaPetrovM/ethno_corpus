@@ -5,9 +5,7 @@ import subprocess
 import os
 from pathlib import Path
 from ..utils import FileScanner, get_logger
-from ..utils.config import INPUT_DIR as DEFAULT_INPUT_DIR
-from ..core.document_analyzer import DocumentAnalyzer
-from ..core.index_builder import IndexBuilder
+from ..utils.config import load_last_folder, project_paths, save_last_folder
 from ..data import DatabaseManager
 from .search_widget import SearchWidget
 
@@ -20,7 +18,7 @@ class AnalysisWorker(QThread):
     """
     progress = pyqtSignal(int)
     current_file = pyqtSignal(str)
-    finished = pyqtSignal(int)
+    finished = pyqtSignal(int, int)
     error = pyqtSignal(str)
 
     def __init__(self, documents, db, index_builder):
@@ -41,8 +39,16 @@ class AnalysisWorker(QThread):
         @return сигналы progress/current_file/finished(int)/error(str)
         """
         try:
+            # Document parsing is needed only for an explicit analysis run.
+            from ..core.document_analyzer import DocumentAnalyzer
+
             total = len(self.documents)
             indexed_docs = []
+
+            if not total:
+                self.index_builder.build_index([])
+                self.finished.emit(0, 0)
+                return
 
             # Очищаем БД перед анализом
             self.db.clear_all()
@@ -69,7 +75,7 @@ class AnalysisWorker(QThread):
 
             # Строим индекс
             self.index_builder.build_index(indexed_docs)
-            self.finished.emit(len(indexed_docs))
+            self.finished.emit(len(indexed_docs), total - len(indexed_docs))
 
         except Exception as e:
             self.error.emit(str(e))
@@ -83,36 +89,25 @@ class MainWindow(QMainWindow):
         """!
         @brief Строит UI, сканирует папку
         @param input_dir str?
+        @param startup_progress зарезервирован для индикации загрузки
         """
         started_at = perf_counter()
         super().__init__()
-        self._startup_progress = startup_progress
-        self._report_startup(10, "Подготовка базы данных…")
         self.setWindowTitle("Поисковик этнографического корпуса")
         self.setGeometry(100, 100, 1200, 800)
 
         # Компоненты
-        if input_dir:
-            self.current_input_dir = Path(input_dir)
-        else:
-            self.current_input_dir = Path(DEFAULT_INPUT_DIR)
+        self.current_input_dir = Path(input_dir).expanduser().resolve() if input_dir else load_last_folder()
+        self.project_dir = None
+        self.db = None
+        self.index_builder = None
 
         self.scanner = FileScanner()
         self.documents = []  # Пусто по умолчанию, пока пользователь не выберет папку
-        self.db = DatabaseManager()
-        self.index_builder = IndexBuilder()
-        self._report_startup(35, "Загрузка сохранённых документов…")
         self.analysis_worker = None
-        self.input_dir_param = input_dir  # Сохранить параметр для позднейшей обработки
-        if not input_dir:
-            # После перезапуска доступен последний проиндексированный корпус,
-            # даже если папка в этом запуске еще не выбиралась.
-            self.documents = [
-                {"file_path": doc.file_path, "file_name": doc.file_name,
-                 "location": doc.location, "year": doc.year}
-                for doc in self.db.get_all_documents()
-            ]
-        self._report_startup(55, "Построение интерфейса…")
+        self.input_dir_param = input_dir
+        if self.current_input_dir:
+            self._open_project(self.current_input_dir)
 
         # Основной виджет
         main_widget = QWidget()
@@ -133,8 +128,11 @@ class MainWindow(QMainWindow):
         self.analyze_btn.clicked.connect(self.on_analyze_clicked)
         top_layout.addWidget(self.analyze_btn)
 
-        status_text = f"Папка: {self.current_input_dir.name} | Документов: {len(self.documents)}" if self.documents else "Выберите папку для начала"
+        status_text = (f"Папка: {self.current_input_dir} | Документов: {len(self.documents)}"
+                       if self.current_input_dir else "Выберите папку для начала")
         self.status_label = QLabel(status_text)
+        if self.current_input_dir:
+            self.status_label.setToolTip(f"База: {project_paths(self.current_input_dir)[1]}\nИндекс: {project_paths(self.current_input_dir)[2]}")
         top_layout.addWidget(self.status_label, 1)
 
         self.progress_bar = QProgressBar()
@@ -177,47 +175,44 @@ class MainWindow(QMainWindow):
         content_layout.addWidget(splitter)
         main_widget.setLayout(content_layout)
 
-        # Если передана папка в параметре, сканируем её
-        if self.input_dir_param:
-            self.reload_documents(self.current_input_dir)
-
         elapsed = perf_counter() - started_at
         logger.info(f"Loaded {len(self.documents)} documents in {elapsed:.3f}s")
-        self._report_startup(100, "Готово")
+        self.search_widget.setEnabled(bool(self.current_input_dir))
+        self.analyze_btn.setEnabled(bool(self.current_input_dir))
 
-    def _report_startup(self, value: int, message: str):
-        """Report startup progress to the optional splash screen."""
-        if self._startup_progress:
-            self._startup_progress(value, message)
+    def _open_project(self, folder_path: Path):
+        """Select the folder-specific database and load its metadata."""
+        self.current_input_dir = Path(folder_path).expanduser().resolve(strict=False)
+        self.project_dir, db_path, index_path = project_paths(self.current_input_dir)
+        self.project_dir.mkdir(parents=True, exist_ok=True)
+        self.db = DatabaseManager(db_path)
+        self.documents = [
+            {"file_path": doc.file_path, "file_name": doc.file_name,
+             "location": doc.location, "year": doc.year}
+            for doc in self.db.get_document_metadata()
+        ]
+        if not self.documents:
+            self.documents = self.scanner.scan_documents(self.current_input_dir)
+        save_last_folder(self.current_input_dir)
 
     def populate_tree(self):
         """!
-        @brief Дерево документов год → место
+        @brief Дерево: выбранная папка → папка документа → файл
         """
-        years = {}
-        for doc in self.documents:
-            year = doc.get("year") or "Без года"
-            location = doc.get("location") or "Без места"
-
-            if year not in years:
-                years[year] = {}
-            if location not in years[year]:
-                years[year][location] = []
-
-            years[year][location].append(doc)
-
-        for year in sorted(years.keys(), key=lambda x: (isinstance(x, str), -int(x) if isinstance(x, int) else 0), reverse=True):
-            year_item = QTreeWidgetItem([f"{year}"])
-            self.tree.addTopLevelItem(year_item)
-
-            for location in sorted(years[year].keys()):
-                location_item = QTreeWidgetItem([f"{location}"])
-                year_item.addChild(location_item)
-
-                for doc in years[year][location]:
-                    doc_item = QTreeWidgetItem([doc["file_name"]])
-                    doc_item.setData(0, Qt.ItemDataRole.UserRole, doc["file_path"])
-                    location_item.addChild(doc_item)
+        if not self.current_input_dir:
+            return
+        root = QTreeWidgetItem([self.current_input_dir.name])
+        self.tree.addTopLevelItem(root)
+        folders = {}
+        for doc in sorted(self.documents, key=lambda d: d["file_path"].casefold()):
+            folder = Path(doc["file_path"]).parent
+            if folder not in folders:
+                folders[folder] = QTreeWidgetItem([folder.name])
+                folders[folder].setToolTip(0, str(folder))
+                root.addChild(folders[folder])
+            item = QTreeWidgetItem([Path(doc["file_path"]).name])
+            item.setData(0, Qt.ItemDataRole.UserRole, doc["file_path"])
+            folders[folder].addChild(item)
 
     def on_analyze_clicked(self):
         """!
@@ -227,10 +222,16 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(self, "Ошибка", "Анализ уже выполняется")
             return
 
+        if not self.current_input_dir or not self.db:
+            return
         self.progress_bar.setVisible(True)
         self.progress_bar.setValue(0)
         self.analyze_btn.setEnabled(False)
 
+        from ..core.index_builder import IndexBuilder
+
+        _, _, index_path = project_paths(self.current_input_dir)
+        self.index_builder = IndexBuilder(index_path)
         self.analysis_worker = AnalysisWorker(self.documents, self.db, self.index_builder)
         self.analysis_worker.progress.connect(self.on_progress)
         self.analysis_worker.current_file.connect(self.on_current_file)
@@ -252,15 +253,21 @@ class MainWindow(QMainWindow):
         """
         self.status_label.setText(file_info)
 
-    def on_analysis_finished(self, count: int):
+    def on_analysis_finished(self, count: int, failed: int):
         """!
         @brief Завершение анализа
         @param count int
+        @param failed int число непрочитанных документов
         """
         self.progress_bar.setVisible(False)
         self.analyze_btn.setEnabled(True)
         self.status_label.setText(f"✓ Документов: {count}")
-        QMessageBox.information(self, "Успешно", f"Проиндексировано {count} документов")
+        if failed:
+            QMessageBox.warning(self, "Анализ завершён",
+                                f"Проиндексировано: {count}. Не удалось прочитать: {failed}. "
+                                "Подробности записаны в журнал.")
+        else:
+            QMessageBox.information(self, "Успешно", f"Проиндексировано {count} документов")
         logger.info(f"Analysis completed: {count} documents indexed")
 
     def on_analysis_error(self, error: str):
@@ -301,9 +308,19 @@ class MainWindow(QMainWindow):
         @brief Поиск и показ результатов
         @param query str
         """
+        if not self.current_input_dir or not self.db:
+            return
+        if not self.db.get_document_metadata():
+            answer = QMessageBox.question(self, "Анализ документов",
+                "Документы ещё не проанализированы. Запустить анализ?",
+                QMessageBox.Yes | QMessageBox.No)
+            if answer == QMessageBox.Yes:
+                self.on_analyze_clicked()
+            return
         from ..core import SearchEngine
-        engine = SearchEngine()
-        results = engine.search(query)
+        _, db_path, index_path = project_paths(self.current_input_dir)
+        engine = SearchEngine(index_dir=index_path, db_path=db_path)
+        results = engine.search(query, strict=self.search_widget.strict_checkbox.isChecked())
         self.search_widget.display_results(results)
 
     def on_select_folder(self):
@@ -324,8 +341,11 @@ class MainWindow(QMainWindow):
         @param folder_path Path
         """
         self.current_input_dir = folder_path
-        self.documents = self.scanner.scan_documents(folder_path)
+        self._open_project(folder_path)
         self.tree.clear()
         self.populate_tree()
-        self.status_label.setText(f"Папка: {folder_path.name} | Документов: {len(self.documents)}")
+        self.search_widget.setEnabled(True)
+        self.analyze_btn.setEnabled(True)
+        self.status_label.setText(f"Папка: {folder_path} | Документов: {len(self.documents)}")
+        self.status_label.setToolTip(f"База: {project_paths(folder_path)[1]}\nИндекс: {project_paths(folder_path)[2]}")
         logger.info(f"Rescanned documents from {folder_path}: {len(self.documents)} found")
